@@ -1,626 +1,373 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rooftop rainwater screening</title>
-<meta name="description" content="Supplementary screening module for Oeishik, Islam and Bhattacharya (2026), Water Resources and Industry. Place a textile factory in the rooftop rainwater harvesting typology and see its theoretical annual coverage of non-potable demand.">
-<meta name="color-scheme" content="light dark">
+<title>Roof Rain Check</title>
+<meta name="description" content="Can your factory's roof catch its own water? A playful screening tool from a 2026 Water Resources and Industry study of 67 textile factories in Bangladesh.">
+<meta property="og:title" content="Roof Rain Check">
+<meta property="og:description" content="Can your factory's roof catch its own water? Check a textile factory in two numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zarifoeishik22.github.io/rwh-typology-screening/">
+<meta property="og:image" content="https://zarifoeishik22.github.io/rwh-typology-screening/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e7f2fa">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23145e7a'%3E%3Crect x='3' y='3' width='8' height='8' rx='1.5'/%3E%3Crect x='12' y='3' width='8' height='8' rx='1.5' opacity='.45'/%3E%3Crect x='21' y='3' width='8' height='8' rx='1.5' opacity='.45'/%3E%3Crect x='3' y='12' width='8' height='8' rx='1.5' opacity='.45'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1.5'/%3E%3Crect x='21' y='12' width='8' height='8' rx='1.5' opacity='.45'/%3E%3Crect x='3' y='21' width='8' height='8' rx='1.5' opacity='.45'/%3E%3Crect x='12' y='21' width='8' height='8' rx='1.5' opacity='.45'/%3E%3Crect x='21' y='21' width='8' height='8' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
-<style>
-  @font-face {
-    font-family: "Atkinson Hyperlegible Next";
-    src: url("assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
-    font-weight: 200 800; font-style: normal; font-display: swap;
-  }
-  @font-face {
-    font-family: "Atkinson Hyperlegible Next";
-    src: url("assets/fonts/atkinson-hyperlegible-next-latin-wght-italic.woff2") format("woff2");
-    font-weight: 200 800; font-style: italic; font-display: swap;
-  }
-
-  :root {
-    --mist: #eef2f0;      /* page */
-    --paper: #fbfcfb;     /* raised surfaces */
-    --ink: #172231;       /* text */
-    --slate: #55626e;     /* secondary text */
-    --rule: #c8d2cf;      /* lines */
-    --monsoon: #145e7a;   /* controls and links */
-    --on-monsoon: #ffffff;
-    --surplus: #2257a8;   /* harvest exceeds demand */
-    --balanced: #9a6a0b;  /* 50-100% */
-    --deficit: #b0303f;   /* below 50% */
-    --hatch: #d9e0de;
-    --tint: 14%;
-    --radius-s: 4px; --radius-m: 8px;
-    --font: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --mist: #0e161e; --paper: #15202a; --ink: #e5ecea; --slate: #9aa9b4; --rule: #2b3946;
-      --monsoon: #63c2d6; --on-monsoon: #08161c;
-      --surplus: #82acf2; --balanced: #e2b553; --deficit: #f08591; --hatch: #22303b; --tint: 22%;
-    }
-  }
-
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--mist); color: var(--ink); font: 400 1.0625rem/1.55 var(--font);
-         font-variant-numeric: tabular-nums; }
-  a { color: var(--monsoon); text-underline-offset: .18em; }
-  :focus-visible { outline: 3px solid var(--monsoon); outline-offset: 2px; border-radius: 3px; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  sub { font-size: .7em; line-height: 0; }
-
-  /* Masthead */
-  .masthead { padding: 40px 0 28px; }
-  .masthead h1 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 2.9rem); line-height: 1.08; font-weight: 760;
-                 letter-spacing: -0.018em; margin: 0 0 14px; max-width: 24ch; }
-  .masthead p { margin: 0; max-width: 64ch; color: var(--slate); font-size: 1.08rem; }
-  .masthead .source { margin-top: 14px; font-size: .95rem; }
-
-  /* Workspace */
-  .tool { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 0;
-          background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius-m); }
-  .inputs { padding: 24px; border-right: 1px solid var(--rule); }
-  .results { padding: 24px 28px 28px; min-width: 0; }
-  @media (max-width: 860px) {
-    .tool { grid-template-columns: 1fr; }
-    .inputs { border-right: 0; border-bottom: 1px solid var(--rule); }
-    .results { padding: 22px 18px 24px; }
-  }
-  h2 { font-size: 1.2rem; line-height: 1.25; font-weight: 700; margin: 0 0 16px; }
-  h3 { font-size: 1rem; font-weight: 700; margin: 0 0 8px; }
-
-  .field { margin-bottom: 18px; }
-  .field > label, .field legend { display: block; font-weight: 650; margin-bottom: 6px; padding: 0; }
-  .help { display: block; color: var(--slate); font-size: .88rem; line-height: 1.4; margin-top: 5px; }
-  fieldset { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
-  legend { padding: 0; font-weight: 650; margin-bottom: 6px; }
-  input[type=number] { width: 100%; font: inherit; font-size: 1.1rem; color: var(--ink); background: var(--mist);
-    border: 1px solid var(--rule); border-radius: var(--radius-s); padding: 9px 11px; }
-  input[type=number]:focus-visible { outline-offset: 0; }
-  input[aria-invalid=true] { border-color: var(--deficit); }
-  .with-unit { display: flex; gap: 8px; align-items: stretch; }
-  .with-unit input { flex: 1 1 auto; min-width: 0; }
-
-  .seg { position: relative; display: inline-flex; border: 1px solid var(--rule); border-radius: var(--radius-s); overflow: hidden; flex: 0 0 auto; }
-  .seg input { position: absolute; opacity: 0; pointer-events: none; }
-  .seg label { padding: 9px 12px; cursor: pointer; font-weight: 600; font-size: .95rem; line-height: 1.3; }
-  .seg label + input + label, .seg input + label ~ label { border-left: 1px solid var(--rule); }
-  .seg input:checked + label { background: var(--monsoon); color: var(--on-monsoon); }
-  .seg input:focus-visible + label { outline: 3px solid var(--monsoon); outline-offset: -3px; }
-
-  .places { display: grid; gap: 6px; }
-  .place { display: flex; gap: 10px; align-items: baseline; padding: 9px 11px; border: 1px solid var(--rule);
-           border-radius: var(--radius-s); cursor: pointer; }
-  .place:has(input:checked) { border-color: var(--monsoon); box-shadow: inset 0 0 0 1px var(--monsoon); }
-  .place input { accent-color: var(--monsoon); margin: 0; transform: translateY(1px); }
-  .place span { font-weight: 600; }
-  .place small { color: var(--slate); font-size: .88rem; margin-left: auto; white-space: nowrap; }
-  #customBox { margin-top: 12px; }
-  #customBox .field { margin-bottom: 12px; }
-
-  .samples { border-top: 1px solid var(--rule); padding-top: 16px; margin-top: 4px; }
-  .samples p { margin: 0 0 8px; font-weight: 650; }
-  .samples .list { display: grid; gap: 6px; }
-  button { font: inherit; cursor: pointer; }
-  .sample { text-align: left; background: none; color: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius-s);
-            padding: 8px 11px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; }
-  .sample:hover { border-color: var(--monsoon); }
-  .sample b { font-weight: 650; }
-  .sample span { color: var(--slate); font-size: .88rem; grid-column: 1; }
-  .sample i { font-style: normal; font-weight: 700; grid-row: 1 / span 2; grid-column: 2; align-self: center; }
-
-  details.assume { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 14px; }
-  details.assume summary { cursor: pointer; font-weight: 650; }
-  details.assume[open] summary { margin-bottom: 14px; }
-  .assume .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
-  .assume .field { margin-bottom: 12px; }
-  .assume .field > label { font-size: .92rem; }
-  .assume-note { color: var(--slate); font-size: .88rem; margin: 2px 0 10px; }
-  .assume-note.changed { color: var(--balanced); font-weight: 650; }
-
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .btn { border: 1px solid var(--rule); background: var(--mist); color: var(--ink); border-radius: var(--radius-s); padding: 8px 13px; font-weight: 600; }
-  .btn.primary { background: var(--monsoon); border-color: var(--monsoon); color: var(--on-monsoon); }
-  .btn:disabled { opacity: .5; cursor: not-allowed; }
-
-  /* Result headline */
-  .headline { min-height: 5.6rem; margin-bottom: 18px; scroll-margin-top: 20px; }
-  .headline .empty { color: var(--slate); font-size: 1.1rem; max-width: 46ch; margin: 6px 0 0; }
-  .verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
-  .verdict .pct { font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem); font-weight: 780; line-height: 1; letter-spacing: -0.02em; }
-  .verdict .of { color: var(--slate); max-width: 26ch; line-height: 1.35; }
-  .zone { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; padding: 3px 11px 3px 9px; border-radius: 999px;
-          color: var(--zc); background: color-mix(in srgb, var(--zc) var(--tint), transparent); }
-  .zone::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--zc); }
-  .z-Surplus { --zc: var(--surplus); } .z-Balanced { --zc: var(--balanced); } .z-Deficit { --zc: var(--deficit); }
-  .typline { margin: 10px 0 0; font-size: 1.05rem; }
-  .typline b { font-weight: 750; }
-  .caveat { margin: 6px 0 0; color: var(--slate); font-size: .92rem; max-width: 70ch; }
-
-  /* Coverage scale */
-  .scale { margin: 4px 0 26px; }
-  .scale-track { position: relative; height: 14px; display: grid; grid-template-columns: 25fr 25fr 50fr; border-radius: 3px; overflow: visible; }
-  .scale-track > span { display: block; height: 100%; background: color-mix(in srgb, var(--zc) 30%, transparent); }
-  .scale-track > span:first-child { border-radius: 3px 0 0 3px; } .scale-track > span:nth-child(3) { border-radius: 0 3px 3px 0; }
-  .marker { position: absolute; top: -6px; width: 4px; height: 26px; margin-left: -2px; background: var(--ink); border-radius: 2px;
-            transition: left .35s cubic-bezier(.3,.7,.3,1); }
-  .marker.over::after { content: ""; position: absolute; left: 6px; top: 7px; border: 6px solid transparent; border-left-color: var(--ink); }
-  .scale-ticks { position: relative; height: 1.4em; margin-top: 6px; font-size: .82rem; color: var(--slate); }
-  .scale-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-  .scale-ticks span:first-child { transform: none; } .scale-ticks span:last-child { transform: translateX(-100%); }
-
-  /* Typology matrix (the centre of the page) */
-  .matrix-wrap { margin: 0 0 26px; }
-  .matrix { width: 100%; border-collapse: separate; border-spacing: 6px; table-layout: fixed; margin: 0 -6px; width: calc(100% + 12px); }
-  .matrix caption { text-align: left; caption-side: top; padding: 0 6px 4px; }
-  .matrix caption b { font-size: 1.05rem; }
-  .matrix caption span { display: block; color: var(--slate); font-size: .9rem; }
-  .matrix thead th { font-weight: 650; text-align: left; font-size: .92rem; padding: 0 4px 2px; vertical-align: bottom; }
-  .matrix thead th small, .matrix tbody th small { display: block; color: var(--slate); font-weight: 400; font-size: .82rem; }
-  .matrix .corner { width: 7.2rem; color: var(--slate); font-weight: 400; font-size: .82rem; }
-  .matrix tbody th { text-align: left; font-weight: 650; font-size: .92rem; padding: 0 4px; }
-  .cell { position: relative; vertical-align: top; padding: 11px 12px 12px; border-radius: var(--radius-m); height: 7.4rem;
-          background: color-mix(in srgb, var(--zc) var(--tint), var(--paper)); border: 1px solid color-mix(in srgb, var(--zc) 35%, transparent);
-          transition: box-shadow .2s, transform .2s; }
-  .cell .id { font-weight: 780; font-size: 1.05rem; }
-  .cell .med { display: block; font-size: 1.55rem; font-weight: 750; line-height: 1.1; margin-top: 8px; color: var(--zc); }
-  .cell .n { display: block; font-size: .85rem; color: var(--slate); margin-top: 2px; }
-  .cell.none { --zc: var(--slate); background: repeating-linear-gradient(135deg, var(--hatch) 0 6px, transparent 6px 12px); border-style: dashed; }
-  .cell.none .med { font-size: 1rem; font-weight: 600; color: var(--slate); margin-top: 12px; }
-  .cell.here { box-shadow: 0 0 0 3px var(--ink); }
-  .sm { display: none; }
-  .cell .you { position: absolute; right: 8px; top: 8px; font-size: .78rem; font-weight: 700; background: var(--ink); color: var(--paper);
-               padding: 2px 8px; border-radius: 999px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 0; padding: 0; list-style: none; font-size: .88rem; color: var(--slate); }
-  .legend li { display: flex; align-items: center; gap: 7px; }
-  .legend li::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: color-mix(in srgb, var(--zc) 45%, var(--paper)); border: 1px solid var(--zc); }
-  @media (max-width: 560px) {
-    .matrix { border-spacing: 4px; margin: 0 -4px; width: calc(100% + 8px); }
-    .matrix .corner { width: 4.6rem; }
-    .cell { padding: 8px 7px; height: 6.6rem; }
-    .cell .med { font-size: 1.2rem; }
-    .cell .you { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .cell.here { box-shadow: 0 0 0 3px var(--ink); }
-    .matrix thead th small, .matrix tbody th small { font-size: .74rem; }
-    .lg { display: none; } .sm { display: inline; }
-    .cell .id { font-size: .95rem; }
-    .cell .n { font-size: .78rem; }
-    .cell.none .med { font-size: .85rem; }
-    .cell.none .n { display: none; }
-  }
-
-  /* Measures */
-  .measures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 0; }
-  @media (max-width: 560px) { .measures { grid-template-columns: 1fr; } }
-  .measures div { padding: 11px 0; border-top: 1px solid var(--rule); }
-  .measures dt { color: var(--slate); font-size: .92rem; }
-  .measures dd { margin: 2px 0 0; font-size: 1.15rem; font-weight: 650; }
-  .measures dd small { display: block; font-size: .86rem; font-weight: 400; color: var(--slate); }
-  .bars { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 7px 10px; margin-top: 8px; }
-  .bars span { font-size: .86rem; font-weight: 400; color: var(--slate); }
-  .bars .bar { justify-self: start; }
-  .bar { height: 8px; border-radius: 2px; background: var(--zc); transition: width .35s cubic-bezier(.3,.7,.3,1); min-width: 2px; }
-  .bar.q { --zc: var(--monsoon); } .bar.d { --zc: var(--slate); }
-  .context { margin: 18px 0 0; color: var(--slate); font-size: .95rem; max-width: 72ch; }
-  [hidden] { display: none !important; }
-
-  /* Method, limits, citation */
-  .notes { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 48px; padding: 44px 0 8px; }
-  @media (max-width: 860px) { .notes { grid-template-columns: 1fr; } }
-  .notes section { margin-bottom: 32px; }
-  .notes p, .notes li { max-width: 68ch; }
-  .notes ol, .notes ul { padding-left: 1.3em; margin: 0; }
-  .notes li { margin-bottom: 8px; }
-  .notes .eq { font-weight: 650; white-space: nowrap; }
-  .notes .src { color: var(--slate); font-size: .92rem; }
-  .cite { border-top: 1px solid var(--rule); padding: 28px 0 40px; display: grid; grid-template-columns: 1fr auto; gap: 14px 24px; align-items: start; }
-  .cite blockquote { margin: 0; max-width: 78ch; font-size: 1rem; }
-  .cite .links { grid-column: 1 / -1; color: var(--slate); font-size: .92rem; margin: 0; }
-  @media (max-width: 560px) { .cite { grid-template-columns: 1fr; } }
-
-  @media (prefers-reduced-motion: reduce) { .marker, .bar, .cell { transition: none; } }
-  @media print {
-    body { background: #fff; }
-    .inputs .samples, .actions, details.assume, .notes, .masthead .source { display: none; }
-    .tool { border: 0; grid-template-columns: 1fr; }
-    .cell { break-inside: avoid; }
-  }
-</style>
+<link rel="stylesheet" href="assets/app.css">
+<script>
+  // Apply the saved theme before first paint. Light is the default.
+  try { var t = localStorage.getItem('rrc-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
 </head>
 <body>
-<header class="masthead wrap">
-  <h1>How much of a factory's water can its roof supply?</h1>
-  <p>Enter a textile factory's workforce and roof area. The tool places it in the rooftop rainwater typology from our study of 67 factories in Dhaka and Chattogram, and estimates how much of its yearly non-potable water demand rain on the roof could cover.</p>
-  <p class="source">Supplement to Oeishik, Islam and Bhattacharya (2026), <em>Water Resources and Industry</em>, <a href="https://doi.org/10.1016/j.wri.2026.100415">doi.org/10.1016/j.wri.2026.100415</a></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-drop" viewBox="0 0 24 32"><path d="M12 1.5C12 1.5 2 13.2 2 20a10 10 0 0 0 20 0C22 13.2 12 1.5 12 1.5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><g stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#home" data-go="home" aria-label="Roof Rain Check, home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path class="bm-roof" d="M3 24 L11 14 L11 24 L19 14 L19 24 L27 14 L27 24 L35 14 L35 24 Z"/>
+        <rect class="bm-wall" x="3" y="24" width="32" height="10" rx="1.5"/>
+        <path class="bm-drop" d="M30 2 C30 2 25.5 7.4 25.5 10.3 a4.5 4.5 0 0 0 9 0 C34.5 7.4 30 2 30 2Z"/>
+      </svg>
+      <span>Roof Rain Check</span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#home" data-go="home">Check a factory</a>
+      <a href="#result" data-go="result" id="tabResult">Your result</a>
+      <a href="#types" data-go="types">The 9 types</a>
+      <a href="#method" data-go="method">How it works</a>
+      <a href="#about" data-go="about">About</a>
+      <a href="#feedback" data-go="feedback">Feedback</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">
+      <svg class="ic-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <svg class="ic-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <span id="themeLabel">Dark mode</span>
+    </button>
+  </div>
 </header>
 
-<main class="wrap">
-  <div class="tool">
-    <form class="inputs" id="f" onsubmit="return false" novalidate aria-labelledby="inTitle">
-      <h2 id="inTitle">Your factory</h2>
+<main id="main">
 
-      <div class="field">
-        <label for="workers">Workforce</label>
-        <input id="workers" name="w" type="number" inputmode="numeric" min="1" step="1" placeholder="Number of workers" aria-describedby="workersHelp">
-        <span class="help" id="workersHelp">All workers on site, as in the DIFE register.</span>
+  <!-- HOME -->
+  <section class="view view-home" id="view-home" data-view="home" aria-labelledby="homeTitle">
+    <canvas class="rain" id="rain" aria-hidden="true"></canvas>
+    <div class="home-in">
+      <div class="hero-copy">
+        <p class="kicker">A two-number check for textile factories in Bangladesh</p>
+        <h1 id="homeTitle" tabindex="-1">Can your factory's roof catch its own water?</h1>
+        <p class="lede">Tell us how many people work there and how big the roof is. We'll show how much of their washing, flushing and cleaning water the monsoon could supply in a year.</p>
       </div>
 
-      <div class="field">
-        <label for="roof">Total roof area</label>
-        <div class="with-unit">
-          <input id="roof" name="a" type="number" inputmode="decimal" min="0" step="any" placeholder="Area" aria-describedby="roofHelp">
-          <div class="seg" role="radiogroup" aria-label="Roof area unit">
-            <input type="radio" name="u" id="uSft" value="sft" checked><label for="uSft">sft</label>
-            <input type="radio" name="u" id="uM2" value="m2"><label for="uM2">m²</label>
-          </div>
+      <form class="check-card" id="checkForm" novalidate aria-labelledby="checkTitle">
+        <h2 id="checkTitle">Check a factory</h2>
+        <div class="f">
+          <label for="workers">How many workers?</label>
+          <input id="workers" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 650" autocomplete="off">
         </div>
-        <span class="help" id="roofHelp">All roof outlines combined, as measured on satellite imagery. The tool takes 90% of it as usable catchment.</span>
+        <div class="f">
+          <label for="roof">How big is the roof?</label>
+          <div class="unit-row">
+            <input id="roof" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 11,000" autocomplete="off" aria-describedby="roofHelp">
+            <div class="seg" role="radiogroup" aria-label="Roof area unit">
+              <input type="radio" name="u" id="uSft" value="sft" checked><label for="uSft">sft</label>
+              <input type="radio" name="u" id="uM2" value="m2"><label for="uM2">m²</label>
+            </div>
+          </div>
+          <small id="roofHelp">Total roof outline, all buildings together.</small>
+        </div>
+        <fieldset class="f">
+          <legend>Where is it?</legend>
+          <div class="seg seg-wide" role="radiogroup" aria-label="Division">
+            <input type="radio" name="loc" id="lDhaka" value="dhaka" checked><label for="lDhaka">Dhaka</label>
+            <input type="radio" name="loc" id="lCtg" value="chattogram"><label for="lCtg">Chattogram</label>
+            <input type="radio" name="loc" id="lElse" value="custom"><label for="lElse">Elsewhere</label>
+          </div>
+          <div class="f rain-in" id="rainBox" hidden>
+            <label for="rainMm">Yearly rainfall there (mm)</label>
+            <input id="rainMm" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 2,200">
+          </div>
+        </fieldset>
+        <p class="form-msg" id="formMsg" role="alert"></p>
+        <button class="btn btn-go" type="submit" id="goBtn">Calculate</button>
+        <p class="samples">No numbers to hand? Try a factory from the study:
+          <button type="button" class="link-btn" data-sample="F56">F56</button>,
+          <button type="button" class="link-btn" data-sample="F11">F11</button> or
+          <button type="button" class="link-btn" data-sample="F39">F39</button>.
+        </p>
+      </form>
+    </div>
+
+    <svg class="skyline" id="skyline" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g class="sk-far">
+        <path d="M0 120 L60 92 L60 120 L120 92 L120 120 L180 92 L180 120 L240 92 L240 120 L300 120 L300 190 L0 190Z"/>
+        <path d="M980 118 L1040 90 L1040 118 L1100 90 L1100 118 L1160 90 L1160 118 L1220 90 L1220 118 L1280 90 L1280 118 L1440 118 L1440 190 L980 190Z"/>
+      </g>
+      <g class="sk-near">
+        <path class="sk-roof" d="M340 112 L420 66 L420 112 L500 66 L500 112 L580 66 L580 112 L660 66 L660 112 L740 66 L740 112 L820 66 L820 112 L900 66 L900 112Z"/>
+        <path class="sk-glass" d="M418 70 L418 110 L422 110 L422 70Z M498 70 L498 110 L502 110 L502 70Z M578 70 L578 110 L582 110 L582 70Z M658 70 L658 110 L662 110 L662 70Z M738 70 L738 110 L742 110 L742 70Z M818 70 L818 110 L822 110 L822 70Z"/>
+        <rect class="sk-wall" x="340" y="112" width="560" height="78"/>
+        <g class="sk-win"><rect x="372" y="134" width="44" height="24" rx="3"/><rect x="452" y="134" width="44" height="24" rx="3"/><rect x="532" y="134" width="44" height="24" rx="3"/><rect x="612" y="134" width="44" height="24" rx="3"/><rect x="692" y="134" width="44" height="24" rx="3"/><rect x="772" y="134" width="44" height="24" rx="3"/><rect x="842" y="134" width="40" height="24" rx="3"/></g>
+        <path class="sk-gutter" d="M336 112 H912 V118 H904 V176 H898 V118 H336Z"/>
+        <rect class="sk-tank" x="918" y="122" width="74" height="68" rx="12"/>
+        <rect class="sk-water" x="924" y="150" width="62" height="34" rx="7"/>
+        <path class="sk-pipe" d="M898 172 H918 V178 H898Z"/>
+      </g>
+      <rect class="sk-ground" x="0" y="184" width="1440" height="6"/>
+    </svg>
+    <button type="button" class="rain-btn" id="rainBtn" aria-pressed="false">Pause rain</button>
+  </section>
+
+  <!-- RESULT -->
+  <section class="view view-result" id="view-result" data-view="result" aria-labelledby="resTitle" hidden>
+    <div class="page">
+      <div class="no-result" id="noResult">
+        <h1 tabindex="-1">No factory checked yet</h1>
+        <p>Enter a workforce and roof area first, then press Calculate.</p>
+        <a class="btn btn-go" href="#home" data-go="home">Check a factory</a>
       </div>
 
-      <fieldset>
-        <legend>Division</legend>
-        <div class="places">
-          <label class="place"><input type="radio" name="loc" value="dhaka" checked><span>Dhaka</span><small>1,815 mm a year</small></label>
-          <label class="place"><input type="radio" name="loc" value="chattogram"><span>Chattogram</span><small>3,031 mm a year</small></label>
-          <label class="place"><input type="radio" name="loc" value="custom"><span>Somewhere else</span><small>enter rainfall</small></label>
-        </div>
-        <div id="customBox" hidden>
-          <div class="field">
-            <label for="rain">Mean annual rainfall (mm)</label>
-            <input id="rain" type="number" inputmode="decimal" min="0" step="any">
+      <div class="result" id="result" hidden>
+        <div class="score" id="score">
+          <div class="score-top">
+            <p class="score-type" id="scoreType"></p>
+            <div class="drops" id="scoreDrops" role="img"></div>
           </div>
-          <div class="field">
-            <label for="ef">Pumping emission factor (kg CO<sub>2</sub>e per m³)</label>
-            <input id="ef" type="number" inputmode="decimal" min="0" step="any" aria-describedby="efHelp">
-            <span class="help" id="efHelp">Optional. Leave empty to skip emissions. The study did not cover locations outside the two divisions.</span>
+          <div class="score-main">
+            <svg class="tank" viewBox="0 0 160 200" aria-hidden="true">
+              <defs><clipPath id="tankClip"><rect x="18" y="34" width="124" height="150" rx="22"/></clipPath></defs>
+              <rect class="tank-body" x="14" y="30" width="132" height="158" rx="26"/>
+              <g clip-path="url(#tankClip)">
+                <g class="tank-water" id="tankWater">
+                  <path class="tank-wave" d="M-40 0 Q-20 -8 0 0 T40 0 T80 0 T120 0 T160 0 T200 0 T240 0 V220 H-40Z"/>
+                </g>
+              </g>
+              <rect class="tank-lid" x="44" y="18" width="72" height="16" rx="6"/>
+              <g class="tank-ticks"><path d="M146 109 h8 M146 71 h8 M146 147 h8"/></g>
+              <g class="overflow" id="overflow">
+                <use href="#i-drop" x="20" y="-4" width="14" height="18"/><use href="#i-drop" x="126" y="-10" width="12" height="16"/><use href="#i-drop" x="72" y="-16" width="16" height="20"/>
+              </g>
+            </svg>
+            <div class="score-num">
+              <p class="pct"><span id="pct"></span></p>
+              <p class="pct-of">of its yearly non-potable water could come from the roof</p>
+              <p class="zone-pill" id="zonePill"></p>
+            </div>
           </div>
+          <p class="score-foot">Theoretical yearly estimate. Storage and dry-season gaps are not modelled.</p>
         </div>
-      </fieldset>
 
-      <div class="samples">
-        <p id="sampleTitle">Or try a factory from the study</p>
-        <div class="list" role="group" aria-labelledby="sampleTitle">
-          <button type="button" class="sample" data-w="39" data-a="6133.1" data-loc="dhaka"><b>39 workers, 570 m² roof</b><span>Dhaka, factory F56</span><i>T1</i></button>
-          <button type="button" class="sample" data-w="321" data-a="28180.19" data-loc="dhaka"><b>321 workers, 2,618 m² roof</b><span>Dhaka, factory F11</span><i>T5</i></button>
-          <button type="button" class="sample" data-w="350" data-a="6386.59" data-loc="dhaka"><b>350 workers, 593 m² roof</b><span>Dhaka, factory F39</span><i>T4</i></button>
+        <div class="result-side">
+          <h1 class="verdict" id="resTitle" tabindex="-1"></h1>
+          <p class="verdict-sub" id="verdictSub"></p>
+          <p class="custom-note" id="customNote" hidden>You changed the assumptions in How it works. The type medians assume the paper values.</p>
+
+          <dl class="stats">
+            <div><dt>Rain caught in a year</dt><dd id="sQ"></dd></div>
+            <div><dt>Water needed in a year</dt><dd id="sD"></dd></div>
+            <div><dt>Groundwater not pumped</dt><dd id="sS"></dd></div>
+            <div id="sEmBox"><dt>CO<sub>2</sub>e avoided a year</dt><dd id="sEm"></dd></div>
+          </dl>
+          <p class="fun" id="fun"></p>
+          <p class="need" id="need"></p>
+
+          <div class="share-row">
+            <button class="btn btn-go" type="button" id="dlCard">Download share card</button>
+            <button class="btn" type="button" id="shareBtn" hidden>Share</button>
+            <button class="btn" type="button" id="copyLink">Copy link</button>
+            <a class="btn btn-ghost" href="#home" data-go="home" id="againBtn">Check another factory</a>
+          </div>
+          <p class="sr" id="shareStatus" role="status"></p>
+
+          <div class="mini">
+            <p class="mini-title">Where it sits among the nine types</p>
+            <div class="mini-grid" id="miniGrid" aria-hidden="true"></div>
+            <p class="mini-text" id="miniText"></p>
+            <a href="#types" data-go="types">Explore the nine types</a>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- TYPES -->
+  <section class="view" id="view-types" data-view="types" aria-labelledby="typesTitle" hidden>
+    <div class="page">
+      <h1 id="typesTitle" tabindex="-1">The nine factory types</h1>
+      <p class="lede-s">Every factory lands in one of nine boxes: its workforce band down the side, its roof size along the top. Numbers are the median share of yearly non-potable water the roof could cover, across the 67 factories we studied. Pick a box to read about it.</p>
+      <div class="types-layout">
+        <div class="tgrid-wrap">
+          <div class="tgrid" id="tgrid" role="group" aria-label="Factory types"></div>
+        </div>
+        <article class="tdetail" id="tdetail" aria-live="polite"></article>
+      </div>
+      <ul class="legend">
+        <li><span class="drops-s z-Surplus" aria-hidden="true"></span>Surplus: more than 100%</li>
+        <li><span class="drops-s z-Balanced" aria-hidden="true"></span>Balanced: 50 to 100%</li>
+        <li><span class="drops-s z-Deficit" aria-hidden="true"></span>Deficit: under 50%</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section class="view" id="view-method" data-view="method" aria-labelledby="methodTitle" hidden>
+    <div class="page narrow">
+      <h1 id="methodTitle" tabindex="-1">How it works</h1>
+      <p class="lede-s">Five steps, all from the paper. Nothing is guessed by a model you can't see.</p>
+      <ol class="steps">
+        <li><h3>Sort the factory</h3><p>Workers set the band: up to 100 is low, 101 to 1,000 medium, over 1,000 high (DIFE categories A–C, D–H, I–L). Total roof area sets the size: under 1,718.91 m² small, under 5,109.46 m² medium, otherwise large.</p></li>
+        <li><h3>Catch the rain</h3><p><b class="eq">Q = A × P × C</b>. A is 90% of the total roof, P is mean yearly rainfall (1,815 mm in Dhaka, 3,031 mm in Chattogram, Bangladesh Meteorological Department 20-year normals) and C is a runoff coefficient of 0.85.</p></li>
+        <li><h3>Count the need</h3><p><b class="eq">D = workers × 37.5 L × 312 days</b>, or 11.7 m³ per worker a year, for toilets, cleaning and washing. Process water is left out.</p></li>
+        <li><h3>Compare</h3><p><b class="eq">Coverage = Q ÷ D</b>. Above 100% is surplus, 50 to 100% balanced, under 50% deficit. The paper sets these zones on type medians; for one factory treat the zone as a guide.</p></li>
+        <li><h3>Count the carbon</h3><p>Every cubic metre of rain used is groundwater not pumped. Emission factor × the smaller of Q and D, with 0.1985 kg CO<sub>2</sub>e per m³ for Dhaka and 0.1335 for Chattogram (midpoints of the deep tubewell ranges in Maniruzzaman et al., 2025). Results show the full range too.</p></li>
+      </ol>
 
       <details class="assume" id="assume">
-        <summary>Assumptions</summary>
-        <p class="assume-note" id="aNote">These are the values used in the paper.</p>
-        <div class="grid2">
-          <div class="field"><label for="aU">Usable share of roof</label><input id="aU" type="number" step="any" min="0" max="1"></div>
-          <div class="field"><label for="aC">Runoff coefficient</label><input id="aC" type="number" step="any" min="0" max="1"></div>
-          <div class="field"><label for="aL">Litres per worker per day</label><input id="aL" type="number" step="any" min="0"></div>
-          <div class="field"><label for="aD">Working days per year</label><input id="aD" type="number" step="any" min="1" max="366"></div>
+        <summary>Change the assumptions</summary>
+        <p class="assume-note" id="aNote">These are the paper's values.</p>
+        <div class="assume-grid">
+          <div class="f"><label for="aU">Usable share of roof</label><input id="aU" type="number" step="any" min="0" max="1"></div>
+          <div class="f"><label for="aC">Runoff coefficient</label><input id="aC" type="number" step="any" min="0" max="1"></div>
+          <div class="f"><label for="aL">Litres per worker per day</label><input id="aL" type="number" step="any" min="0"></div>
+          <div class="f"><label for="aD">Working days a year</label><input id="aD" type="number" step="any" min="1" max="366"></div>
         </div>
-        <p class="help">37.5 L is an upper-bound proxy within BNBC 2020 Table 8.5.1(d) industrial values (25 L restricted, 40 L full facilities). 299 working days, under the Labour Act as amended in 2026, was a sensitivity check; the paper keeps 312.</p>
-        <button type="button" class="btn" id="resetA">Restore paper values</button>
+        <p class="small">37.5 L sits within the industrial range of BNBC 2020 Table 8.5.1(d), 25 L to 40 L, which covers all domestic use, so it is an upper-bound proxy. 299 working days, under the Labour Act as amended in 2026, was a sensitivity check; the paper keeps 312.</p>
+        <button class="btn btn-small" type="button" id="resetA">Restore paper values</button>
       </details>
 
-      <div class="actions">
-        <button type="button" class="btn primary" id="copyLink" disabled>Copy link to this result</button>
-        <button type="button" class="btn" id="clear">Clear</button>
-      </div>
-      <p class="sr" id="actStatus" role="status"></p>
-    </form>
-
-    <section class="results" aria-labelledby="resTitle">
-      <h2 id="resTitle" class="sr">Result</h2>
-      <div class="headline" id="headline" aria-live="polite">
-        <p class="empty" id="empty">Enter a workforce and roof area, or pick a factory from the study, to place it in the matrix.</p>
-        <div id="filled" hidden>
-          <div class="verdict">
-            <span class="pct" id="pct"></span>
-            <span class="of">of yearly non-potable demand, in theory</span>
-            <span class="zone" id="zone"></span>
-          </div>
-          <p class="typline" id="typline"></p>
-          <p class="caveat">This is a yearly total with no storage. Most rain falls between June and October, so even a figure above 100% does not mean the roof meets demand in the dry season.</p>
-        </div>
-      </div>
-
-      <div class="scale" id="scale" hidden aria-hidden="true">
-        <div class="scale-track">
-          <span class="z-Deficit"></span><span class="z-Balanced"></span><span class="z-Surplus"></span>
-          <i class="marker" id="marker"></i>
-        </div>
-        <div class="scale-ticks"><span style="left:0">0%</span><span style="left:25%">50%</span><span style="left:50%">100%</span><span style="left:100%">200%+</span></div>
-      </div>
-
-      <div class="matrix-wrap">
-        <table class="matrix" id="matrix">
-          <caption><b>The nine factory types</b><span>Median theoretical coverage in each type across the 67 sampled factories</span></caption>
-          <thead>
-            <tr>
-              <th class="corner" scope="col"><span class="lg">Workforce, roof</span></th>
-              <th scope="col">Small roof<small><span class="lg">under 1,719 m²</span><span class="sm">under 1,719</span></small></th>
-              <th scope="col">Medium roof<small><span class="lg">1,719 to 5,109 m²</span><span class="sm">1,719–5,109</span></small></th>
-              <th scope="col">Large roof<small><span class="lg">5,109 m² or more</span><span class="sm">5,109+</span></small></th>
-            </tr>
-          </thead>
-          <tbody id="mBody"></tbody>
-        </table>
-        <ul class="legend">
-          <li class="z-Surplus">Surplus, above 100%</li>
-          <li class="z-Balanced">Balanced, 50 to 100%</li>
-          <li class="z-Deficit">Deficit, below 50%</li>
-        </ul>
-      </div>
-
-      <div id="detail" hidden>
-        <dl class="measures">
-          <div>
-            <dt>Rain harvested in a year</dt>
-            <dd><span id="q"></span><small id="qHow"></small></dd>
-          </div>
-          <div>
-            <dt>Non-potable demand in a year</dt>
-            <dd><span id="d"></span><small id="dHow"></small></dd>
-          </div>
-          <div>
-            <dt>Harvest against demand</dt>
-            <dd class="bars" aria-hidden="true"><span>Harvest</span><i class="bar q" id="barQ"></i><span>Demand</span><i class="bar d" id="barD"></i></dd>
-          </div>
-          <div>
-            <dt>Groundwater not pumped</dt>
-            <dd><span id="s"></span><small>The harvest, capped at demand</small></dd>
-          </div>
-          <div id="emBox">
-            <dt>Avoided pumping emissions</dt>
-            <dd><span id="em"></span><small id="emRange"></small></dd>
-          </div>
-          <div>
-            <dt>Total roof needed for</dt>
-            <dd><span id="need"></span><small>At this workforce and rainfall</small></dd>
-          </div>
-        </dl>
-        <p class="context" id="context"></p>
-      </div>
-    </section>
-  </div>
-
-  <div class="notes">
-    <section aria-labelledby="howTitle">
-      <h2 id="howTitle">How it is calculated</h2>
-      <ol>
-        <li><b>Type.</b> Workforce sets the band (up to 100 workers, 101 to 1,000, over 1,000, following DIFE categories A to C, D to H and I to L). Total roof area sets the size class, using natural breaks at 1,718.91 and 5,109.46 m².</li>
-        <li><b>Harvest.</b> <span class="eq">Q = A × P × C</span>, where A is 90% of total roof area, P is mean annual rainfall and C is a runoff coefficient of 0.85.</li>
-        <li><b>Demand.</b> <span class="eq">D = workers × 37.5 L × 312 days</span>, or 11.7 m³ per worker per year, for sanitation, cleaning and auxiliary washing. Process water is excluded.</li>
-        <li><b>Coverage.</b> <span class="eq">Q ÷ D × 100</span>. The zones are those of the paper: surplus above 100%, balanced 50 to 100%, deficit below 50%. The paper defines zones on type medians, so for one factory the label is indicative.</li>
-        <li><b>Emissions.</b> Emission factor × min(Q, D). Factors are midpoints of the deep tubewell ranges in Maniruzzaman et al. (2025): 0.1985 kg CO<sub>2</sub>e per m³ for Dhaka and 0.1335 for Chattogram. The range shown uses the bounds.</li>
-      </ol>
-      <p class="src">Rainfall is the Bangladesh Meteorological Department 20-year normal for each division. The tool reproduces every factory in the published dataset; the check is in the repository.</p>
-    </section>
-    <section aria-labelledby="limTitle">
-      <h2 id="limTitle">What it cannot tell you</h2>
-      <ul>
-        <li>Whether the roof meets demand month by month. There is no storage or seasonal balance, so it does not size a tank.</li>
-        <li>Anything about process water, water quality or treatment.</li>
-        <li>Results for other regions or industries with any confidence. The types come from 67 textile factories in two divisions.</li>
-        <li>Much about T2, T6, T7, T8 and T9, which rest on two to four factories each. T3 was not observed.</li>
-        <li>Local rainfall differences within a division. Coverage scales one to one with rainfall, so factories near a zone boundary are sensitive to it.</li>
+      <h2 class="limits-title">What it can't tell you</h2>
+      <ul class="limits">
+        <li><b>Month by month.</b> 70–80% of the rain falls from June to October. A roof at 150% a year can still run dry in March without a big tank, and this tool does not size tanks.</li>
+        <li><b>Process water, quality or treatment.</b> None of these are covered.</li>
+        <li><b>Other places or industries.</b> The types come from 67 textile factories in two divisions. Anything else is an extrapolation.</li>
+        <li><b>Thin evidence in some boxes.</b> T2, T6, T7, T8 and T9 rest on two to four factories each. T3 never appeared.</li>
+        <li><b>Rain inside a division.</b> Gazipur and Dhaka city share one figure. Coverage moves one-for-one with rainfall, so factories near a zone line are sensitive to it.</li>
       </ul>
-      <p class="src">Use it to decide where a rainwater system is worth a site assessment, not to design one.</p>
-    </section>
-  </div>
-
-  <section class="cite" aria-labelledby="citeTitle">
-    <div>
-      <h2 id="citeTitle">Cite this</h2>
-      <blockquote id="citation">Oeishik, M.Z., Islam, M.T., Bhattacharya, P. (2026). A typology-based scalable framework for rooftop rainwater harvesting to improve industrial water sustainability in Bangladesh's textile industry. <em>Water Resources and Industry</em>. https://doi.org/10.1016/j.wri.2026.100415</blockquote>
+      <p class="small">Use it to choose which factories deserve a proper site assessment, not to design a system.</p>
     </div>
-    <button type="button" class="btn" id="copyCite">Copy citation</button>
-    <p class="links">Data: <a href="https://doi.org/10.17632/w8c435r5ds.2">Mendeley Data, doi.org/10.17632/w8c435r5ds.2</a>. Code and validation: <a href="https://github.com/zarifoeishik22/rwh-typology-screening">github.com/zarifoeishik22/rwh-typology-screening</a> (MIT licence). Everything runs in your browser; nothing you enter leaves this page.</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" id="view-about" data-view="about" aria-labelledby="aboutTitle" hidden>
+    <div class="page narrow">
+      <h1 id="aboutTitle" tabindex="-1">About</h1>
+      <p class="lede-s">Roof Rain Check is the companion tool to a peer-reviewed study of rooftop rainwater harvesting in Bangladesh's textile industry.</p>
+      <p>We mapped the roofs of 67 textile factories in the Dhaka and Chattogram industrial regions from satellite imagery, took workforce figures from national regulatory records, and sorted the factories into nine types by workforce and roof size. The tool runs the same arithmetic as the paper and reproduces every factory in the published dataset.</p>
+
+      <div class="people">
+        <div><b>Md Zarif Oeishik</b><span>WaterAid Bangladesh</span></div>
+        <div><b>Md Tahmidul Islam</b><span>WaterAid Bangladesh</span></div>
+        <div><b>Prosun Bhattacharya</b><span>KTH Royal Institute of Technology</span></div>
+      </div>
+
+      <h2>Cite the study</h2>
+      <div class="cite">
+        <p id="citation">Oeishik, M.Z., Islam, M.T., Bhattacharya, P. (2026). A typology-based scalable framework for rooftop rainwater harvesting to improve industrial water sustainability in Bangladesh's textile industry. <i>Water Resources and Industry</i>. https://doi.org/10.1016/j.wri.2026.100415</p>
+        <button class="btn btn-small" type="button" id="copyCite">Copy citation</button>
+      </div>
+
+      <h2>Data and code</h2>
+      <ul class="plain">
+        <li>Paper: <a href="https://doi.org/10.1016/j.wri.2026.100415">doi.org/10.1016/j.wri.2026.100415</a></li>
+        <li>Dataset: <a href="https://doi.org/10.17632/w8c435r5ds.2">Mendeley Data, doi.org/10.17632/w8c435r5ds.2</a></li>
+        <li>Code and validation: <a href="https://github.com/zarifoeishik22/rwh-typology-screening">github.com/zarifoeishik22/rwh-typology-screening</a> (MIT licence)</li>
+      </ul>
+
+      <h2>Privacy</h2>
+      <p>The calculation runs in your browser. Factory numbers you type are not sent anywhere; they only appear in the page address if you copy a link. Feedback is sent only if you choose to send it.</p>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section class="view" id="view-feedback" data-view="feedback" aria-labelledby="fbTitle" hidden>
+    <div class="page narrow">
+      <h1 id="fbTitle" tabindex="-1">Tell us what you think</h1>
+      <p class="lede-s">Found a bug, a confusing word, or a number that looks off? Two minutes of feedback helps us fix it. Everything here is optional except a rating or a comment.</p>
+
+      <form class="fb" id="fbForm" novalidate>
+        <fieldset class="f">
+          <legend>How useful was it?</legend>
+          <div class="rate" id="rate">
+            <input type="radio" name="rating" id="r1" value="1"><label for="r1"><svg aria-hidden="true"><use href="#i-drop"/></svg><span class="sr">1 of 5</span></label>
+            <input type="radio" name="rating" id="r2" value="2"><label for="r2"><svg aria-hidden="true"><use href="#i-drop"/></svg><span class="sr">2 of 5</span></label>
+            <input type="radio" name="rating" id="r3" value="3"><label for="r3"><svg aria-hidden="true"><use href="#i-drop"/></svg><span class="sr">3 of 5</span></label>
+            <input type="radio" name="rating" id="r4" value="4"><label for="r4"><svg aria-hidden="true"><use href="#i-drop"/></svg><span class="sr">4 of 5</span></label>
+            <input type="radio" name="rating" id="r5" value="5"><label for="r5"><svg aria-hidden="true"><use href="#i-drop"/></svg><span class="sr">5 of 5</span></label>
+            <span class="rate-word" id="rateWord" aria-hidden="true"></span>
+          </div>
+        </fieldset>
+        <div class="f">
+          <label for="fbRole">You are mostly</label>
+          <select id="fbRole">
+            <option value="">Choose one (optional)</option>
+            <option>Researcher or student</option>
+            <option>Factory or industry staff</option>
+            <option>NGO or development partner</option>
+            <option>Government or regulator</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="fbGood">What worked?</label>
+          <textarea id="fbGood" rows="3"></textarea>
+        </div>
+        <div class="f">
+          <label for="fbBad">What was confusing, broken or missing?</label>
+          <textarea id="fbBad" rows="3"></textarea>
+        </div>
+        <div class="f">
+          <label for="fbEmail">Your email (optional)</label>
+          <input id="fbEmail" type="email" autocomplete="email" placeholder="name@example.com">
+          <label class="check"><input type="checkbox" id="fbContact"> You can contact me about this feedback</label>
+        </div>
+        <p class="form-msg" id="fbMsg" role="alert"></p>
+        <button class="btn btn-go" type="submit" id="fbSend">Send feedback</button>
+        <p class="small" id="fbHow"></p>
+      </form>
+      <div class="fb-done" id="fbDone" hidden tabindex="-1">
+        <svg class="big-drop" aria-hidden="true"><use href="#i-drop"/></svg>
+        <h2>Thank you</h2>
+        <p id="fbDoneText"></p>
+      </div>
+      <p class="small">Prefer GitHub? <a href="https://github.com/zarifoeishik22/rwh-typology-screening/issues/new">Open an issue</a>.</p>
+    </div>
   </section>
 </main>
 
+<footer class="foot">
+  <p>Companion to Oeishik, Islam and Bhattacharya (2026), <i>Water Resources and Industry</i>. <a href="#about" data-go="about">Cite and data</a></p>
+</footer>
+
+<!-- LOADING -->
+<div class="loading" id="loading" hidden role="dialog" aria-modal="true" aria-labelledby="loadTitle">
+  <div class="load-card">
+    <svg class="load-tank" viewBox="0 0 120 140" aria-hidden="true">
+      <defs><clipPath id="ltClip"><rect x="16" y="30" width="88" height="96" rx="16"/></clipPath></defs>
+      <g class="ld-drops"><use href="#i-drop" x="38" y="-20" width="12" height="16"/><use href="#i-drop" x="56" y="-20" width="12" height="16"/><use href="#i-drop" x="74" y="-20" width="12" height="16"/></g>
+      <rect class="lt-body" x="12" y="26" width="96" height="104" rx="20"/>
+      <g clip-path="url(#ltClip)"><g class="lt-water" id="ltWater"><path d="M-30 0 Q-15 -6 0 0 T30 0 T60 0 T90 0 T120 0 T150 0 V140 H-30Z"/></g></g>
+    </svg>
+    <h2 id="loadTitle">Calculating</h2>
+    <p class="quip" id="quip" aria-live="polite">Counting raindrops…</p>
+    <div class="load-bar" aria-hidden="true"><i id="loadBar"></i></div>
+    <button type="button" class="link-btn" id="skipLoad">Skip</button>
+  </div>
+</div>
+
+<canvas id="cardCanvas" width="1080" height="1080" hidden></canvas>
+
 <script src="rwh_model.js"></script>
-<script>
-(function () {
-  'use strict';
-  var $ = function (id) { return document.getElementById(id); };
-  var P = RWH.PAPER_ASSUMPTIONS;
-  var f0 = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 });
-  var f1 = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
-  var f2 = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
-  var CO2 = 'CO<sub>2</sub>e';
-  var BANDS = [['Low', 'up to 100 workers'], ['Medium', '101 to 1,000'], ['High', 'over 1,000']];
-  var SIZES = ['Small', 'Medium', 'Large'];
-
-  // Build the matrix from the model's sample data.
-  (function buildMatrix() {
-    var html = '';
-    BANDS.forEach(function (b, r) {
-      html += '<tr><th scope="row">' + b[0] + '<span class="lg"> workforce</span><small>' + b[1] + '</small></th>';
-      SIZES.forEach(function (s, c) {
-        var id = 'T' + (r * 3 + c + 1), smp = RWH.SAMPLE[id];
-        if (!smp.n) {
-          html += '<td class="cell none" id="c' + id + '"><span class="id">' + id + '</span><span class="med">Not observed</span><span class="n">no factory in the sample</span></td>';
-        } else {
-          var z = RWH.coverageBand(smp.medianCoverage);
-          html += '<td class="cell z-' + z + '" id="c' + id + '"><span class="id">' + id + '</span>' +
-            '<span class="med">' + f0.format(smp.medianCoverage) + '%</span>' +
-            '<span class="n"><span class="lg">' + smp.n + (smp.n === 1 ? ' factory' : ' factories') + '</span><span class="sm">n = ' + smp.n + '</span><span class="sr">, ' + z.toLowerCase() + ' zone</span></span></td>';
-        }
-      });
-      html += '</tr>';
-    });
-    $('mBody').innerHTML = html;
-  })();
-
-  function num(id) { var v = $(id).value.trim(); return v === '' ? undefined : Number(v); }
-  function radio(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : undefined; }
-  function setRadio(name, v) { var el = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); if (el) el.checked = true; }
-  function setAssumptions(a) { $('aU').value = a.usableFraction; $('aC').value = a.runoffCoefficient; $('aL').value = a.litresPerPersonPerDay; $('aD').value = a.workingDays; }
-  function vol(m3) { return f0.format(m3) + ' m³'; }
-  function kg(v, t) { return t ? f2.format(v / 1000) + ' t ' + CO2 : f1.format(v) + ' kg ' + CO2; }
-
-  var current = null;
-
-  function readAssumptions() {
-    return { usableFraction: num('aU'), runoffCoefficient: num('aC'), litresPerPersonPerDay: num('aL'), workingDays: num('aD') };
-  }
-  function assumptionsValid(a) {
-    return a.usableFraction > 0 && a.usableFraction <= 1 && a.runoffCoefficient > 0 && a.runoffCoefficient <= 1 &&
-      a.litresPerPersonPerDay > 0 && a.workingDays >= 1 && a.workingDays <= 366;
-  }
-
-  function run() {
-    var loc = radio('loc');
-    $('customBox').hidden = loc !== 'custom';
-    var workers = num('workers'), roof = num('roof');
-    var unit = radio('u');
-    var a = readAssumptions(), aOk = assumptionsValid(a);
-
-    var input = { workers: workers, region: loc, rainfallMm: num('rain'), efKgPerM3: num('ef') };
-    if (roof !== undefined) input.roofAreaM2 = unit === 'sft' ? roof * RWH.SFT_TO_M2 : roof;
-    var ready = workers !== undefined && roof !== undefined;
-    var r = ready && aOk ? RWH.screen(input, a) : null;
-
-    $('workers').setAttribute('aria-invalid', String(workers !== undefined && !(workers > 0)));
-    $('roof').setAttribute('aria-invalid', String(roof !== undefined && !(roof > 0)));
-
-    var changed = aOk && !Object.keys(P).every(function (k) { return a[k] === P[k]; });
-    $('aNote').textContent = !aOk ? 'Fractions must be between 0 and 1, litres above 0 and days between 1 and 366.'
-      : changed ? 'Changed from the paper values. Type medians in the matrix no longer apply.' : 'These are the values used in the paper.';
-    $('aNote').className = 'assume-note' + (changed || !aOk ? ' changed' : '');
-
-    document.querySelectorAll('.cell.here').forEach(function (c) { c.classList.remove('here'); var y = c.querySelector('.you'); if (y) y.remove(); });
-
-    if (!r || !r.ok) {
-      current = null;
-      $('filled').hidden = true; $('scale').hidden = true; $('detail').hidden = true; $('empty').hidden = false;
-      $('empty').textContent = (r && r.errors.length) ? r.errors.join(' ') :
-        !aOk ? 'Fix the assumptions to see a result.' :
-        'Enter a workforce and roof area, or pick a factory from the study, to place it in the matrix.';
-      $('copyLink').disabled = true;
-      writeUrl(null);
-      return;
-    }
-    current = r;
-    $('empty').hidden = true; $('filled').hidden = false; $('scale').hidden = false; $('detail').hidden = false;
-    $('copyLink').disabled = false;
-
-    $('pct').textContent = f0.format(r.coveragePct) + '%';
-    var z = $('zone'); z.textContent = r.coverageBand + ' zone'; z.className = 'zone z-' + r.coverageBand;
-    $('typline').innerHTML = '<b>' + r.typology + '</b>, ' + r.workforceBand.toLowerCase() + ' workforce with a ' + r.roofSize.toLowerCase() +
-      ' roof (' + f0.format(r.workers || workers) + ' workers, ' + f0.format(r.totalRoofM2) + ' m² total roof)';
-
-    var pos = Math.min(r.coveragePct, 200) / 200 * 100;
-    var m = $('marker'); m.style.left = pos + '%'; m.classList.toggle('over', r.coveragePct > 200);
-
-    var cell = $('c' + r.typology);
-    cell.classList.add('here');
-    var tag = document.createElement('span'); tag.className = 'you'; tag.textContent = 'Your factory'; cell.appendChild(tag);
-
-    $('q').textContent = vol(r.harvestM3);
-    $('qHow').textContent = f0.format(r.usableRoofM2) + ' m² usable roof × ' + f0.format(r.rainfallMm) + ' mm × ' + r.assumptions.runoffCoefficient;
-    $('d').textContent = vol(r.demandM3);
-    $('dHow').textContent = f0.format(workers) + ' workers × ' + f1.format(r.assumptions.litresPerPersonPerDay * r.assumptions.workingDays / 1000) + ' m³';
-    var mx = Math.max(r.harvestM3, r.demandM3);
-    $('barQ').style.width = (r.harvestM3 / mx * 100) + '%';
-    $('barD').style.width = (r.demandM3 / mx * 100) + '%';
-    $('s').textContent = vol(r.substitutedM3) + ' a year';
-
-    if (r.emissionKg === null) { $('emBox').hidden = true; }
-    else {
-      $('emBox').hidden = false;
-      var t = Math.max(r.emissionKg, r.emissionKgHigh) >= 1000;
-      $('em').innerHTML = kg(r.emissionKg, t) + ' a year';
-      $('emRange').innerHTML = r.emissionKgLow !== r.emissionKgHigh ? 'Range ' + kg(r.emissionKgLow, t) + ' to ' + kg(r.emissionKgHigh, t) : 'Your emission factor';
-    }
-
-    var r50 = RWH.roofForCoverage(50, workers, r.rainfallMm, r.assumptions), r100 = RWH.roofForCoverage(100, workers, r.rainfallMm, r.assumptions);
-    $('need').textContent = '50%: ' + f0.format(r50) + ' m², 100%: ' + f0.format(r100) + ' m²';
-
-    var s = r.sample, ctx;
-    if (!r.atPaperAssumptions) ctx = 'The assumptions differ from the paper, so compare this factory with the matrix medians with care.';
-    else if (!s.n) ctx = r.typology + ' was not observed among the 67 sampled factories, so there is no median to compare this factory with.';
-    else {
-      var gap = r.coveragePct - s.medianCoverage;
-      var rel = Math.abs(gap) < 1 ? 'at' : gap > 0 ? 'above' : 'below';
-      ctx = 'Of the 67 sampled factories, ' + s.n + (s.n === 1 ? ' was ' : ' were ') + r.typology + ', with a median coverage of ' + f0.format(s.medianCoverage) + '%. This factory sits ' + rel + ' that median.' +
-        (s.n < 5 ? ' With so few factories in this type, the median is weak evidence.' : '');
-    }
-    if (loc === 'custom') ctx += ' Outside Dhaka and Chattogram divisions the result is an extrapolation.';
-    $('context').textContent = ctx;
-    writeUrl(input, unit, roof, a, changed);
-  }
-
-  // Keep the inputs in the address so a result can be shared.
-  function writeUrl(input, unit, roof, a, changed) {
-    if (!window.history || !history.replaceState) return;
-    var q = new URLSearchParams();
-    if (input) {
-      q.set('w', input.workers); q.set('a', roof); q.set('u', unit); q.set('loc', input.region);
-      if (input.region === 'custom') { if (input.rainfallMm !== undefined) q.set('p', input.rainfallMm); if (input.efKgPerM3 !== undefined) q.set('ef', input.efKgPerM3); }
-      if (changed) { q.set('us', a.usableFraction); q.set('c', a.runoffCoefficient); q.set('l', a.litresPerPersonPerDay); q.set('days', a.workingDays); }
-    }
-    var s = q.toString();
-    try { history.replaceState(null, '', s ? '?' + s : location.pathname); } catch (e) { /* file:// in some browsers */ }
-  }
-  function readUrl() {
-    var q = new URLSearchParams(location.search);
-    if (q.has('w')) $('workers').value = q.get('w');
-    if (q.has('a')) $('roof').value = q.get('a');
-    if (q.has('u')) setRadio('u', q.get('u'));
-    if (q.has('loc')) setRadio('loc', q.get('loc'));
-    if (q.has('p')) $('rain').value = q.get('p');
-    if (q.has('ef')) $('ef').value = q.get('ef');
-    var a = Object.assign({}, P);
-    if (q.has('us')) a.usableFraction = Number(q.get('us'));
-    if (q.has('c')) a.runoffCoefficient = Number(q.get('c'));
-    if (q.has('l')) a.litresPerPersonPerDay = Number(q.get('l'));
-    if (q.has('days')) a.workingDays = Number(q.get('days'));
-    setAssumptions(a);
-    if (['us', 'c', 'l', 'days'].some(function (k) { return q.has(k); })) $('assume').open = true;
-  }
-
-  function copy(text, btn, done) {
-    var label = btn.textContent;
-    var finish = function (ok) {
-      btn.textContent = ok ? done : 'Copy failed. Select and copy manually.';
-      $('actStatus').textContent = btn.textContent;
-      setTimeout(function () { btn.textContent = label; }, 2200);
-    };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(false); });
-    else {
-      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-      ta.remove(); finish(ok);
-    }
-  }
-
-  readUrl();
-  document.getElementById('f').addEventListener('input', run);
-  document.getElementById('f').addEventListener('change', run);
-  $('resetA').addEventListener('click', function () { setAssumptions(P); run(); });
-  $('clear').addEventListener('click', function () {
-    ['workers', 'roof', 'rain', 'ef'].forEach(function (id) { $(id).value = ''; });
-    setRadio('u', 'sft'); setRadio('loc', 'dhaka'); setAssumptions(P); run(); $('workers').focus();
-  });
-  document.querySelectorAll('.sample').forEach(function (b) {
-    b.addEventListener('click', function () {
-      $('workers').value = b.dataset.w; $('roof').value = b.dataset.a; setRadio('u', 'sft'); setRadio('loc', b.dataset.loc);
-      setAssumptions(P); run();
-      if (window.matchMedia('(max-width: 860px)').matches) {
-        var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        $('headline').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-      }
-    });
-  });
-  $('copyLink').addEventListener('click', function () { copy(location.href, $('copyLink'), 'Link copied'); });
-  $('copyCite').addEventListener('click', function () { copy($('citation').textContent.replace(/\s+/g, ' ').trim(), $('copyCite'), 'Citation copied'); });
-  run();
-})();
-</script>
+<script src="assets/app.js"></script>
 </body>
 </html>

@@ -6,17 +6,20 @@ Supplementary module to:
 
 Live page: https://zarifoeishik22.github.io/rwh-typology-screening/
 
-A single static web page. Enter a factory's workforce and total roof area, choose Dhaka or Chattogram (or supply a rainfall figure), and it:
+**Roof Rain Check** is a small web app. Enter a factory's workforce and total roof area, choose Dhaka or Chattogram (or give a rainfall figure), press Calculate, and it:
 
-- places the factory in the paper's 3 × 3 typology matrix, shown with the sample size and median coverage of each type;
-- returns its theoretical annual coverage of non-potable demand, the zone (surplus, balanced, deficit), harvest, demand and avoided groundwater-pumping emissions;
-- gives the total roof area at which coverage would reach 50% and 100% (the harvest equation rearranged).
+- places the factory in the paper's 3 × 3 typology (T1–T9) and gives a rain rating of one to three drops;
+- shows its theoretical yearly coverage of non-potable demand, the zone (surplus, balanced, deficit), harvest, demand, groundwater not pumped and avoided pumping emissions;
+- gives the roof area at which coverage would reach 100% (the harvest equation rearranged);
+- makes a square share card (PNG) for social media, and a link that reopens the same result.
 
-Three factories from the study can be loaded as examples, and the inputs are kept in the address so a result can be shared as a link. Nothing is sent anywhere: the page, its font and the model all run in your browser.
+Tabs: Check a factory, Your result, The 9 types, How it works (method, editable assumptions, limits), About (citation, data, privacy) and Feedback. Light and dark themes; zones are shown by drop count and text as well as colour. The calculation, fonts and images all run in the browser; nothing is sent anywhere unless a visitor sends feedback.
 
 ## Use
 
 Open `index.html` in a browser, or serve the repository root with GitHub Pages.
+
+**Feedback.** By default the Feedback form opens the visitor's email app with a pre-filled message. To receive feedback directly, create a form at a service such as Formspree and put its URL in `FEEDBACK_ENDPOINT` at the top of `assets/app.js`.
 
 ## What it computes
 
@@ -56,10 +59,13 @@ Factory names are not included; the full dataset is at https://doi.org/10.17632/
 
 | File | Purpose |
 |---|---|
-| `index.html` | The page |
+| `index.html` | The page and its tabs |
+| `assets/app.js` | Interface: tabs, rain animation, loading screen, results, share card, feedback |
+| `assets/app.css` | Styles, light and dark themes |
 | `rwh_model.js` | The model, usable in the browser and in Node |
+| `assets/og-card.png`, `assets/icon.svg` | Link-preview image and icon |
 | `tests/` | Reference cases and validation script |
-| `assets/fonts/` | Atkinson Hyperlegible Next, self-hosted (SIL Open Font License, `OFL.txt`) |
+| `assets/fonts/` | Fredoka and Atkinson Hyperlegible Next, self-hosted (SIL Open Font License) |
 
 ## Citation
 
@@ -67,4 +73,4 @@ Please cite the paper above. `CITATION.cff` carries the same reference.
 
 ## Licence
 
-MIT (code). The font is under the SIL Open Font License 1.1. The dataset is licensed separately on Mendeley Data.
+MIT (code). The fonts are under the SIL Open Font License 1.1. The dataset is licensed separately on Mendeley Data.
