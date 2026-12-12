@@ -6,14 +6,16 @@ Supplementary module to:
 
 Live page: https://zarifoeishik22.github.io/rwh-typology-screening/
 
-**Roof Rain Check** is a small web app. Enter a factory's workforce and total roof area, choose Dhaka or Chattogram (or give a rainfall figure), press Calculate, and it:
+**Roof Rain Check** is a small web app. Enter a factory's workforce and total roof area, pick where it is (search any place, use your location, or keep the paper's Dhaka and Chattogram values), press Calculate, and it:
 
 - places the factory in the paper's 3 × 3 typology (T1–T9) and gives a rain rating of one to three drops;
 - shows its theoretical yearly coverage of non-potable demand, the zone (surplus, balanced, deficit), harvest, demand, groundwater not pumped and avoided pumping emissions;
 - gives the roof area at which coverage would reach 100% (the harvest equation rearranged);
 - makes a square share card (PNG) for social media, and a link that reopens the same result.
+- outside the paper's two divisions, fetches the 1991–2020 ERA5 average rainfall and its monthly pattern from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), and shows rain caught against need month by month;
+- estimates avoided pumping emissions for any Bangladesh division with the deep-tubewell factors of Maniruzzaman et al. (2025), Table 2; outside Bangladesh, emissions are not estimated.
 
-Tabs: Check a factory, Your result, The 9 types, How it works (method, editable assumptions, limits), About (citation, data, privacy) and Feedback. Light and dark themes; zones are shown by drop count and text as well as colour. The calculation, fonts and images all run in the browser; nothing is sent anywhere unless a visitor sends feedback.
+Tabs: Check a factory, Your result, The 9 types, How it works (method, editable assumptions, limits), About (citation, data, privacy) and Feedback. Light and dark themes; zones are shown by drop count and text as well as colour. The calculation, fonts and images all run in the browser. Place searches and the chosen place's coordinates (rounded to about 1 km) go to Open-Meteo to fetch rainfall; workforce and roof figures are never sent. Open-Meteo's free tier is for non-commercial use and counts a 30-year request as many calls, so each visitor gets roughly a dozen look-ups a day; results are cached in the browser.
 
 ## Use
 

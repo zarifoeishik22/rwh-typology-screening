@@ -43,6 +43,23 @@
     })
   });
 
+  // Deep tubewell GHG emission rates by division (kg CO2e per m3), Maniruzzaman et al. (2025), Table 2.
+  // The tool uses the midpoint, as the paper does for Dhaka and Chattogram.
+  const BD_DIVISION_EF = Object.freeze({
+    barishal:   Object.freeze({ label: 'Barishal',   low: 0.003, high: 0.104 }),
+    chattogram: Object.freeze({ label: 'Chattogram', low: 0.002, high: 0.265 }),
+    dhaka:      Object.freeze({ label: 'Dhaka',      low: 0.128, high: 0.269 }),
+    khulna:     Object.freeze({ label: 'Khulna',     low: 0.002, high: 0.236 }),
+    mymensingh: Object.freeze({ label: 'Mymensingh', low: 0.192, high: 0.340 }),
+    rajshahi:   Object.freeze({ label: 'Rajshahi',   low: 0.186, high: 0.542 }),
+    rangpur:    Object.freeze({ label: 'Rangpur',    low: 0.136, high: 0.215 }),
+    sylhet:     Object.freeze({ label: 'Sylhet',     low: 0.004, high: 0.195 })
+  });
+  function divisionEF(key) {
+    const d = BD_DIVISION_EF[key];
+    return d ? { mid: (d.low + d.high) / 2, low: d.low, high: d.high } : null;
+  }
+
   // Observed sample (n = 67): number of factories and median theoretical annual coverage (%) per typology.
   // T3 (Low-Large) was not observed.
   const SAMPLE = Object.freeze({
@@ -113,8 +130,10 @@
       rainfallMm = input.rainfallMm;
       if (!(typeof rainfallMm === 'number' && isFinite(rainfallMm) && rainfallMm > 0))
         errors.push('Enter mean annual rainfall (mm) for the custom location.');
-      if (typeof input.efKgPerM3 === 'number' && isFinite(input.efKgPerM3) && input.efKgPerM3 >= 0)
+      if (typeof input.efKgPerM3 === 'number' && isFinite(input.efKgPerM3) && input.efKgPerM3 >= 0) {
         ef = efLow = efHigh = input.efKgPerM3;
+        if (typeof input.efLow === 'number' && typeof input.efHigh === 'number') { efLow = input.efLow; efHigh = input.efHigh; }
+      }
     } else if (REGIONS[input.region]) {
       region = REGIONS[input.region];
       rainfallMm = region.rainfallMm; ef = region.efKgPerM3; efLow = region.efLow; efHigh = region.efHigh;
@@ -157,6 +176,6 @@
 
   return {
     SFT_TO_M2, PAPER_ASSUMPTIONS, WORKFORCE_LIMITS, ROOF_LIMITS_M2, REGIONS, SAMPLE, TYPOLOGY_LABELS,
-    workforceBand, roofSizeClass, typologyId, coverageBand, screen, roofForCoverage
+    workforceBand, roofSizeClass, typologyId, coverageBand, screen, roofForCoverage, BD_DIVISION_EF, divisionEF
   };
 });

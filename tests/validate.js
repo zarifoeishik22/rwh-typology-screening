@@ -69,7 +69,18 @@ eq(RWH.coverageBand(49.99), 'Deficit', 'coverage 49.99');
   if (!near(back, pct, 1e-9)) fail(`roofForCoverage(${pct}) round trip gives ${back}`);
 });
 
-// 6. Input validation.
+// 6. Division emission factors: midpoints reproduce the paper's Dhaka and Chattogram values.
+['dhaka', 'chattogram'].forEach((k) => {
+  const e = RWH.divisionEF(k);
+  if (!near(e.mid, RWH.REGIONS[k].efKgPerM3, 1e-12)) fail(`${k} midpoint ${e.mid} != ${RWH.REGIONS[k].efKgPerM3}`);
+  if (e.low !== RWH.REGIONS[k].efLow || e.high !== RWH.REGIONS[k].efHigh) fail(`${k} bounds differ`);
+});
+if (Object.keys(RWH.BD_DIVISION_EF).length !== 8) fail('expected 8 divisions');
+const sy = RWH.divisionEF('sylhet');
+const custom = RWH.screen({ workers: 300, roofAreaM2: 2000, region: 'custom', rainfallMm: 4000, efKgPerM3: sy.mid, efLow: sy.low, efHigh: sy.high });
+if (!custom.ok || custom.emissionKgLow >= custom.emissionKgHigh) fail('custom division range not applied');
+
+// 7. Input validation.
 if (RWH.screen({ workers: 0, roofAreaM2: 100, region: 'dhaka' }).ok) fail('zero workers accepted');
 if (RWH.screen({ workers: 10, roofAreaM2: -5, region: 'dhaka' }).ok) fail('negative roof accepted');
 if (RWH.screen({ workers: 10, roofAreaM2: 100, region: 'custom' }).ok) fail('custom region without rainfall accepted');

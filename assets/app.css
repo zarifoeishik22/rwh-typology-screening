@@ -306,3 +306,56 @@ input[aria-invalid="true"] { border-color: var(--deficit); }
   .loading.run .lt-water { transform: translateY(46px); }
   .loading.run .load-bar i { width: 100%; }
 }
+
+/* Location picker */
+.loc-f legend { margin-bottom: 8px; }
+.place-now { display: grid; gap: 1px; background: var(--sky); border: 2px solid var(--line); border-radius: 14px; padding: 10px 13px; margin-bottom: 10px; min-height: 3.4em; }
+.pn-name { font: 600 1.02rem "Fredoka", sans-serif; }
+.pn-rain { font-size: .98rem; } .pn-rain b { font-family: "Fredoka", sans-serif; font-weight: 650; color: var(--sel); }
+.pn-src { font-size: .82rem; color: var(--ink-2); }
+.pn-busy { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: .95rem; }
+.pn-busy .spin { width: 14px; height: 19px; fill: var(--water); animation: bob .9s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+.pn-err { color: var(--deficit); font-size: .92rem; font-weight: 600; }
+.loc-search { display: flex; gap: 8px; align-items: stretch; }
+.combo { position: relative; flex: 1; min-width: 0; }
+input[type=search] { width: 100%; font: inherit; font-size: 1.05rem; color: var(--ink); background: var(--sky); border: 2px solid var(--line); border-radius: 12px; padding: 10px 13px; }
+input[type=search]:focus-visible { border-color: var(--sel); outline-offset: 1px; }
+.loc-search .btn-small { white-space: nowrap; box-shadow: 0 3px 0 var(--shadow); }
+.place-list { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; background: var(--card); border: 2.5px solid var(--outline);
+  border-radius: 14px; box-shadow: 5px 5px 0 var(--shadow); max-height: 280px; overflow-y: auto; }
+.place-list li { padding: 8px 10px; border-radius: 9px; cursor: pointer; display: grid; }
+.place-list li b { font-weight: 650; }
+.place-list li span { font-size: .85rem; color: var(--ink-2); }
+.place-list li[aria-selected="true"], .place-list li[role=option]:hover { background: color-mix(in srgb, var(--sel) 16%, transparent); }
+.place-list .pl-empty { cursor: default; color: var(--ink-2); font-size: .92rem; }
+.quick { margin: 10px 0 0; font-size: .9rem; color: var(--ink-2); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.chip { font: 600 .9rem "Fredoka", sans-serif; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 999px; padding: 3px 11px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--sel); border-color: var(--sel); color: var(--sel-ink); }
+.div-f { margin: 12px 0 0 !important; }
+.div-f > label { font-size: .95rem !important; }
+.manual { margin-top: 10px; font-size: .92rem; }
+.manual summary { cursor: pointer; color: var(--link); text-decoration: underline; text-underline-offset: .18em; }
+.manual[open] summary { margin-bottom: 8px; }
+.manual .f { margin: 0; }
+@media (max-width: 420px) { .loc-search { flex-direction: column; } }
+
+/* Monthly chart */
+.months { margin: 6px 0 22px; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 14px 14px 10px; }
+.months figcaption { display: grid; gap: 2px; margin-bottom: 8px; }
+.months figcaption b { font: 600 1.05rem "Fredoka", sans-serif; }
+.months figcaption span { color: var(--ink-2); font-size: .92rem; }
+.months-chart svg { width: 100%; height: 170px; display: block; }
+.mb.ok { fill: var(--water); } .mb.low { fill: color-mix(in srgb, var(--water) 40%, var(--card)); }
+.mneed { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 7 5; vector-effect: non-scaling-stroke; }
+.ml { font: 600 13px "Fredoka", sans-serif; fill: var(--ink-2); text-anchor: middle; }
+.months-key { margin: 6px 0 0; font-size: .85rem; color: var(--ink-2); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.k-bar { width: 14px; height: 12px; border-radius: 3px; background: var(--water); display: inline-block; }
+.k-line { width: 22px; border-top: 2.5px dashed var(--ink); display: inline-block; margin-left: 10px; }
+.em-line { font-size: .95rem; color: var(--ink-2); background: var(--sky); border-radius: 12px; padding: 9px 12px; margin: 0 0 22px; }
+.em-line b { color: var(--ink); font-family: "Fredoka", sans-serif; font-weight: 600; }
+
+/* Emission factor table */
+.ef-table { border-collapse: collapse; margin: 10px 0 0; font-size: .92rem; }
+.ef-table th, .ef-table td { text-align: left; padding: 4px 18px 4px 0; border-bottom: 1px solid var(--line); }
+.ef-table th { font-family: "Fredoka", sans-serif; font-weight: 600; }

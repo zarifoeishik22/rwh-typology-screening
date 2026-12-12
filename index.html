@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roof Rain Check</title>
-<meta name="description" content="Can your factory's roof catch its own water? A playful screening tool from a 2026 Water Resources and Industry study of 67 textile factories in Bangladesh.">
+<meta name="description" content="Can your factory's roof catch its own water? A rainwater screening tool for textile factories anywhere, from a 2026 Water Resources and Industry study of 67 factories in Bangladesh.">
 <meta property="og:title" content="Roof Rain Check">
 <meta property="og:description" content="Can your factory's roof catch its own water? Check a textile factory in two numbers.">
 <meta property="og:type" content="website">
@@ -65,9 +65,9 @@
     <canvas class="rain" id="rain" aria-hidden="true"></canvas>
     <div class="home-in">
       <div class="hero-copy">
-        <p class="kicker">A two-number check for textile factories in Bangladesh</p>
+        <p class="kicker">A quick rainwater check for textile factories, built on a Bangladesh study</p>
         <h1 id="homeTitle" tabindex="-1">Can your factory's roof catch its own water?</h1>
-        <p class="lede">Tell us how many people work there and how big the roof is. We'll show how much of their washing, flushing and cleaning water the monsoon could supply in a year.</p>
+        <p class="lede">Tell us how many people work there, how big the roof is and where it stands. We'll show how much of their washing, flushing and cleaning water the rain could supply in a year.</p>
       </div>
 
       <form class="check-card" id="checkForm" novalidate aria-labelledby="checkTitle">
@@ -87,17 +87,36 @@
           </div>
           <small id="roofHelp">Total roof outline, all buildings together.</small>
         </div>
-        <fieldset class="f">
+        <fieldset class="f loc-f">
           <legend>Where is it?</legend>
-          <div class="seg seg-wide" role="radiogroup" aria-label="Division">
-            <input type="radio" name="loc" id="lDhaka" value="dhaka" checked><label for="lDhaka">Dhaka</label>
-            <input type="radio" name="loc" id="lCtg" value="chattogram"><label for="lCtg">Chattogram</label>
-            <input type="radio" name="loc" id="lElse" value="custom"><label for="lElse">Elsewhere</label>
+          <div class="place-now" id="placeNow" aria-live="polite"></div>
+          <div class="loc-search">
+            <div class="combo">
+              <input id="placeQ" type="search" placeholder="Search any town or city" autocomplete="off" spellcheck="false"
+                     role="combobox" aria-expanded="false" aria-controls="placeList" aria-autocomplete="list" aria-label="Search a place">
+              <ul class="place-list" id="placeList" role="listbox" aria-label="Matching places" hidden></ul>
+            </div>
+            <button type="button" class="btn btn-small" id="geoBtn">Use my location</button>
           </div>
-          <div class="f rain-in" id="rainBox" hidden>
-            <label for="rainMm">Yearly rainfall there (mm)</label>
-            <input id="rainMm" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 2,200">
+          <p class="quick">Or use the paper's values:
+            <button type="button" class="chip" data-preset="dhaka">Dhaka</button>
+            <button type="button" class="chip" data-preset="chattogram">Chattogram</button>
+          </p>
+          <div class="f div-f" id="divBox" hidden>
+            <label for="division">Division, for the emissions estimate</label>
+            <select id="division">
+              <option value="barishal">Barishal</option><option value="chattogram">Chattogram</option><option value="dhaka">Dhaka</option>
+              <option value="khulna">Khulna</option><option value="mymensingh">Mymensingh</option><option value="rajshahi">Rajshahi</option>
+              <option value="rangpur">Rangpur</option><option value="sylhet">Sylhet</option><option value="">Not in Bangladesh</option>
+            </select>
           </div>
+          <details class="manual" id="manual">
+            <summary>Know the local rainfall? Type it in</summary>
+            <div class="f">
+              <label for="rainMm">Yearly rainfall (mm)</label>
+              <input id="rainMm" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 2,200">
+            </div>
+          </details>
         </fieldset>
         <p class="form-msg" id="formMsg" role="alert"></p>
         <button class="btn btn-go" type="submit" id="goBtn">Calculate</button>
@@ -165,7 +184,7 @@
               <p class="zone-pill" id="zonePill"></p>
             </div>
           </div>
-          <p class="score-foot">Theoretical yearly estimate. Storage and dry-season gaps are not modelled.</p>
+          <p class="score-foot">Theoretical yearly estimate. Water storage is not modelled.</p>
         </div>
 
         <div class="result-side">
@@ -177,10 +196,18 @@
             <div><dt>Rain caught in a year</dt><dd id="sQ"></dd></div>
             <div><dt>Water needed in a year</dt><dd id="sD"></dd></div>
             <div><dt>Groundwater not pumped</dt><dd id="sS"></dd></div>
-            <div id="sEmBox"><dt>CO<sub>2</sub>e avoided a year</dt><dd id="sEm"></dd></div>
+            <div><dt>Rain falling there</dt><dd id="sP"></dd></div>
           </dl>
           <p class="fun" id="fun"></p>
           <p class="need" id="need"></p>
+
+          <figure class="months" id="months" hidden>
+            <figcaption><b>How the rain arrives through the year</b><span id="monthsNote"></span></figcaption>
+            <div class="months-chart" id="monthsChart" role="img"></div>
+            <p class="months-key"><span class="k-bar"></span>Rain caught each month <span class="k-line"></span>Water needed each month</p>
+          </figure>
+
+          <p class="em-line" id="emLine"></p>
 
           <div class="share-row">
             <button class="btn btn-go" type="button" id="dlCard">Download share card</button>
@@ -227,10 +254,15 @@
       <p class="lede-s">Five steps, all from the paper. Nothing is guessed by a model you can't see.</p>
       <ol class="steps">
         <li><h3>Sort the factory</h3><p>Workers set the band: up to 100 is low, 101 to 1,000 medium, over 1,000 high (DIFE categories A–C, D–H, I–L). Total roof area sets the size: under 1,718.91 m² small, under 5,109.46 m² medium, otherwise large.</p></li>
-        <li><h3>Catch the rain</h3><p><b class="eq">Q = A × P × C</b>. A is 90% of the total roof, P is mean yearly rainfall (1,815 mm in Dhaka, 3,031 mm in Chattogram, Bangladesh Meteorological Department 20-year normals) and C is a runoff coefficient of 0.85.</p></li>
+        <li><h3>Catch the rain</h3><p><b class="eq">Q = A × P × C</b>. A is 90% of the total roof, P is mean yearly rainfall and C is a runoff coefficient of 0.85. The paper's own values are 1,815 mm for Dhaka and 3,031 mm for Chattogram (Bangladesh Meteorological Department 20-year normals). Anywhere else, P is the 1991–2020 average from the ERA5 reanalysis, fetched from Open-Meteo for the place you pick; this also gives the monthly pattern.</p></li>
         <li><h3>Count the need</h3><p><b class="eq">D = workers × 37.5 L × 312 days</b>, or 11.7 m³ per worker a year, for toilets, cleaning and washing. Process water is left out.</p></li>
         <li><h3>Compare</h3><p><b class="eq">Coverage = Q ÷ D</b>. Above 100% is surplus, 50 to 100% balanced, under 50% deficit. The paper sets these zones on type medians; for one factory treat the zone as a guide.</p></li>
-        <li><h3>Count the carbon</h3><p>Every cubic metre of rain used is groundwater not pumped. Emission factor × the smaller of Q and D, with 0.1985 kg CO<sub>2</sub>e per m³ for Dhaka and 0.1335 for Chattogram (midpoints of the deep tubewell ranges in Maniruzzaman et al., 2025). Results show the full range too.</p></li>
+        <li><h3>Count the carbon</h3><p>Every cubic metre of rain used is groundwater not pumped. Emission factor × the smaller of Q and D. Factors are the midpoints of the deep tubewell ranges for each Bangladesh division in Maniruzzaman et al. (2025), Table 2; the paper uses 0.1985 kg CO<sub>2</sub>e per m³ for Dhaka and 0.1335 for Chattogram. Results show the full range. Outside Bangladesh there is no matching factor, so emissions are not estimated.</p>
+          <table class="ef-table">
+            <caption class="sr">Emission factors by division, kg CO2e per m³</caption>
+            <thead><tr><th scope="col">Division</th><th scope="col">Range</th><th scope="col">Used</th></tr></thead>
+            <tbody id="efBody"></tbody>
+          </table></li>
       </ol>
 
       <details class="assume" id="assume">
@@ -252,7 +284,8 @@
         <li><b>Process water, quality or treatment.</b> None of these are covered.</li>
         <li><b>Other places or industries.</b> The types come from 67 textile factories in two divisions. Anything else is an extrapolation.</li>
         <li><b>Thin evidence in some boxes.</b> T2, T6, T7, T8 and T9 rest on two to four factories each. T3 never appeared.</li>
-        <li><b>Rain inside a division.</b> Gazipur and Dhaka city share one figure. Coverage moves one-for-one with rainfall, so factories near a zone line are sensitive to it.</li>
+        <li><b>Exact local rain.</b> ERA5 is a global model grid about 9–25 km across, not a rain gauge, and the paper's gauge-based values differ from it. Coverage moves one-for-one with rainfall, so if you know a local figure, type it in.</li>
+        <li><b>Factories outside Bangladesh.</b> The types and the water demand per worker come from Bangladeshi textile factories. Elsewhere, the rain is local but the rest is borrowed.</li>
       </ul>
       <p class="small">Use it to choose which factories deserve a proper site assessment, not to design a system.</p>
     </div>
@@ -281,11 +314,12 @@
       <ul class="plain">
         <li>Paper: <a href="https://doi.org/10.1016/j.wri.2026.100415">doi.org/10.1016/j.wri.2026.100415</a></li>
         <li>Dataset: <a href="https://doi.org/10.17632/w8c435r5ds.2">Mendeley Data, doi.org/10.17632/w8c435r5ds.2</a></li>
+        <li>Rainfall outside the paper's two divisions: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0), from ERA5 (Hersbach et al., 2020, <i>Quarterly Journal of the Royal Meteorological Society</i> 146, 1999–2049). Place search uses Open-Meteo's geocoding, based on GeoNames.</li>
         <li>Code and validation: <a href="https://github.com/zarifoeishik22/rwh-typology-screening">github.com/zarifoeishik22/rwh-typology-screening</a> (MIT licence)</li>
       </ul>
 
       <h2>Privacy</h2>
-      <p>The calculation runs in your browser. Factory numbers you type are not sent anywhere; they only appear in the page address if you copy a link. Feedback is sent only if you choose to send it.</p>
+      <p>The calculation runs in your browser. Workforce and roof numbers are never sent anywhere; they only appear in the page address if you copy a link. When you search for a place, the text you type goes to Open-Meteo's geocoding service. When you pick a place or use your location, its coordinates (rounded to about 1 km) go to Open-Meteo to fetch rainfall. Your browser remembers fetched rainfall so the same place is not looked up twice. Feedback is sent only if you choose to send it.</p>
     </div>
   </section>
 
@@ -346,7 +380,7 @@
 </main>
 
 <footer class="foot">
-  <p>Companion to Oeishik, Islam and Bhattacharya (2026), <i>Water Resources and Industry</i>. <a href="#about" data-go="about">Cite and data</a></p>
+  <p>Companion to Oeishik, Islam and Bhattacharya (2026), <i>Water Resources and Industry</i>. <a href="#about" data-go="about">Cite and data</a>. Rainfall outside Dhaka and Chattogram: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>.</p>
 </footer>
 
 <!-- LOADING -->
