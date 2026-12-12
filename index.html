@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RWH typology screening module</title>
+<meta name="description" content="Supplementary screening module for Oeishik et al. (2026), Water Resources and Industry: typology, theoretical annual coverage and avoided-pumping emissions for rooftop rainwater harvesting in textile factories.">
+<style>
+  :root {
+    --bg: #f7f8f7; --panel: #ffffff; --ink: #1c2420; --muted: #5b675f; --line: #d9dfdb;
+    --accent: #0f6b66; --accent-ink: #ffffff;
+    --surplus: #1f7a3d; --balanced: #9a6a00; --deficit: #b3361f;
+    --warn-bg: #fff6e0; --warn-line: #e3c37a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121715; --panel: #1b221f; --ink: #e8eeea; --muted: #9aa8a0; --line: #2f3b36;
+      --accent: #4fc3bb; --accent-ink: #0b1311;
+      --surplus: #5fcf85; --balanced: #e0b04a; --deficit: #f08a76;
+      --warn-bg: #2b2616; --warn-line: #6b5a2a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.45rem; line-height: 1.25; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: .95rem; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+  .hint { color: var(--muted); font-weight: 400; font-size: .82rem; display: block; margin-top: 2px; }
+  input, select { width: 100%; padding: 9px 10px; font: inherit; color: var(--ink); background: var(--bg);
+                  border: 1px solid var(--line); border-radius: 6px; }
+  input:focus, select:focus, summary:focus, button:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .row { display: flex; gap: 8px; }
+  .row > :first-child { flex: 1 1 auto; } .row > select { flex: 0 0 5.5rem; width: 5.5rem; }
+  .msg { color: var(--deficit); font-size: .9rem; min-height: 1.2em; margin: 10px 0 0; }
+  .caveat { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 12px 14px; font-size: .9rem; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 500; color: var(--muted); width: 55%; }
+  td { font-variant-numeric: tabular-nums; }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  .big { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+  .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; border: 1px solid currentColor; font-size: .85rem; font-weight: 600; }
+  .Surplus { color: var(--surplus); } .Balanced { color: var(--balanced); } .Deficit { color: var(--deficit); }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 8px; }
+  .note { color: var(--muted); font-size: .85rem; margin: 10px 0 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 12px; }
+  button { font: inherit; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  footer { color: var(--muted); font-size: .82rem; }
+  footer a, .note a { color: var(--accent); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Rooftop rainwater harvesting: typology screening</h1>
+  <p class="sub">Supplementary module to Oeishik, Islam and Bhattacharya (2026), <em>Water Resources and Industry</em>,
+    <a href="https://doi.org/10.1016/j.wri.2026.100415">doi:10.1016/j.wri.2026.100415</a>. Two inputs place a factory in the paper's 3 × 3 typology and return its theoretical annual coverage.</p>
+
+  <div class="caveat" role="note">
+    <strong>Read before using.</strong> Coverage is a <em>theoretical annual</em> figure: no storage, no monthly balance. A value above 100% means annual harvest exceeds annual demand, not that demand is met all year, because 70–80% of rainfall falls between June and October. This screens where a system is worth designing; it does not size one.
+  </div>
+
+  <form class="panel" id="f" onsubmit="return false" novalidate>
+    <h2>Factory inputs</h2>
+    <div class="grid">
+      <div>
+        <label for="workers">Workforce (number of workers)</label>
+        <input id="workers" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 649">
+      </div>
+      <div>
+        <label for="roof">Total roof area <span class="hint">Total digitised roof, not usable area. The 0.9 usable fraction is applied for you.</span></label>
+        <div class="row">
+          <input id="roof" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 11031.81">
+          <select id="unit" aria-label="Roof area unit"><option value="sft">sft</option><option value="m2">m²</option></select>
+        </div>
+      </div>
+      <div>
+        <label for="region">Location</label>
+        <select id="region">
+          <option value="dhaka">Dhaka division (1,815 mm)</option>
+          <option value="chattogram">Chattogram division (3,031 mm)</option>
+          <option value="custom">Other location (enter rainfall)</option>
+        </select>
+      </div>
+      <div id="customBox" hidden>
+        <label for="rain">Mean annual rainfall (mm)</label>
+        <input id="rain" type="number" inputmode="decimal" min="0" step="any">
+        <label for="ef" style="margin-top:10px">Emission factor, kg CO₂e per m³ <span class="hint">Optional. Leave blank to skip emissions.</span></label>
+        <input id="ef" type="number" inputmode="decimal" min="0" step="any">
+      </div>
+    </div>
+    <p class="msg" id="msg" role="alert"></p>
+  </form>
+
+  <section class="panel" id="out" hidden aria-live="polite">
+    <div class="head">
+      <div><span class="hint">Typology</span><span class="big" id="typ"></span> <span id="typLabel"></span></div>
+      <div><span class="hint">Theoretical annual coverage</span><span class="big" id="cov"></span> <span class="tag" id="band"></span></div>
+    </div>
+    <table>
+      <tr><th>Workforce band · roof size class</th><td id="classes"></td></tr>
+      <tr><th>Usable roof area (0.9 × total)</th><td id="usable"></td></tr>
+      <tr><th>Annual harvest, Q = A × P × C</th><td id="q"></td></tr>
+      <tr><th>Annual non-potable demand, D</th><td id="d"></td></tr>
+      <tr><th>Substituted volume, min(Q, D)</th><td id="s"></td></tr>
+      <tr id="emRow"><th>Avoided groundwater-pumping emissions</th><td id="em"></td></tr>
+    </table>
+    <p class="note" id="sampleNote"></p>
+    <p class="note">Coverage bands use the paper's zone thresholds (Surplus above 100%, Balanced 50–100%, Deficit below 50%). The paper defines zones on typology medians, so for one factory treat the band as indicative.</p>
+  </section>
+
+  <details class="panel" id="assume">
+    <summary>Assumptions (paper values)</summary>
+    <div class="grid">
+      <div><label for="aU">Usable fraction of roof</label><input id="aU" type="number" step="any" min="0" max="1"></div>
+      <div><label for="aC">Runoff coefficient, C</label><input id="aC" type="number" step="any" min="0" max="1"></div>
+      <div><label for="aL">Demand, litres per worker per day <span class="hint">Upper-bound proxy within BNBC 2020 Table 8.5.1(d) industrial values (25 L restricted, 40 L full facilities), which are total domestic requirements.</span></label><input id="aL" type="number" step="any" min="0"></div>
+      <div><label for="aD">Working days per year <span class="hint">The paper retains 312; 299 under the Labour Act as amended 2026 was a sensitivity check only.</span></label><input id="aD" type="number" step="any" min="1" max="366"></div>
+    </div>
+    <p class="note" id="aNote"></p>
+    <p style="margin:12px 0 0"><button type="button" id="reset">Reset to paper values</button></p>
+  </details>
+
+  <footer>
+    <p>Model: Q = A × P × C; D = workers × (litres × days) / 1000; coverage = Q / D × 100; S = min(Q, D); emissions = emission factor × S.
+       Rainfall: Bangladesh Meteorological Department 20-year normals (divisional). Emission factors: midpoint of the deep-tubewell range in Maniruzzaman et al. (2025), Table 2; the range shown uses the lower and upper bounds.
+       The classification was derived from 67 textile factories in Dhaka and Chattogram. Outside those divisions, or for other industries, results are an extrapolation.
+       Data: <a href="https://doi.org/10.17632/w8c435r5ds.2">doi:10.17632/w8c435r5ds.2</a>. Code: MIT licence.</p>
+  </footer>
+</main>
+
+<script src="rwh_model.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var P = RWH.PAPER_ASSUMPTIONS;
+  var nf0 = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 });
+  var nf1 = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
+  var nf2 = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
+  var nf3 = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 3 });
+
+  function num(id) { var v = $(id).value.trim(); return v === '' ? undefined : Number(v); }
+  function setAssumptions() { $('aU').value = P.usableFraction; $('aC').value = P.runoffCoefficient; $('aL').value = P.litresPerPersonPerDay; $('aD').value = P.workingDays; }
+  function fmtKg(kg, asTonnes) { return asTonnes ? nf2.format(kg / 1000) + ' t CO₂e' : nf1.format(kg) + ' kg CO₂e'; }
+
+  function run() {
+    $('customBox').hidden = $('region').value !== 'custom';
+    var workers = num('workers'), roof = num('roof');
+    var empty = workers === undefined && roof === undefined;
+    var a = { usableFraction: num('aU'), runoffCoefficient: num('aC'), litresPerPersonPerDay: num('aL'), workingDays: num('aD') };
+    var aOk = a.usableFraction > 0 && a.usableFraction <= 1 && a.runoffCoefficient > 0 && a.runoffCoefficient <= 1 && a.litresPerPersonPerDay > 0 && a.workingDays >= 1 && a.workingDays <= 366;
+    $('aNote').textContent = '';
+    if (!aOk) { $('aNote').textContent = 'Assumptions must be positive; fractions up to 1, days 1–366.'; }
+
+    var input = { workers: workers, region: $('region').value, rainfallMm: num('rain'), efKgPerM3: num('ef') };
+    var m2 = roof === undefined ? undefined : (roof * ($('unit').value === 'sft' ? RWH.SFT_TO_M2 : 1));
+    input.roofAreaM2 = m2;
+    var r = empty || !aOk ? { ok: false, errors: [] } : RWH.screen(input, a);
+
+    $('msg').textContent = (!empty && !r.ok && aOk) ? r.errors.join(' ') : '';
+    $('out').hidden = !r.ok;
+    if (!r.ok) return;
+
+    $('typ').textContent = r.typology; $('typLabel').textContent = r.typologyLabel;
+    $('cov').textContent = nf0.format(r.coveragePct) + '%';
+    $('band').textContent = r.coverageBand; $('band').className = 'tag ' + r.coverageBand;
+    $('classes').textContent = r.workforceBand + ' workforce · ' + r.roofSize + ' roof (' + nf0.format(r.totalRoofM2) + ' m² total)';
+    $('usable').textContent = nf0.format(r.usableRoofM2) + ' m²';
+    $('q').textContent = nf0.format(r.harvestM3) + ' m³ per year';
+    $('d').textContent = nf0.format(r.demandM3) + ' m³ per year';
+    $('s').textContent = nf0.format(r.substitutedM3) + ' m³ per year';
+
+    var hasEm = r.emissionKg !== null;
+    $('emRow').hidden = !hasEm;
+    if (hasEm) {
+      var t = Math.max(r.emissionKg, r.emissionKgHigh) >= 1000;   // one unit for the value and its range
+      var range = r.emissionKgLow !== r.emissionKgHigh ? ' (range ' + fmtKg(r.emissionKgLow, t) + ' to ' + fmtKg(r.emissionKgHigh, t) + ')' : '';
+      $('em').textContent = fmtKg(r.emissionKg, t) + ' per year' + range;
+    }
+
+    var s = r.sample, note;
+    if (!r.atPaperAssumptions) note = 'Assumptions differ from the paper, so the sample comparison is not shown.';
+    else if (s.n === 0) note = r.typology + ' was not observed in the 67-factory sample, so there is no empirical median to compare with.';
+    else note = r.typology + ' was observed in ' + s.n + ' of 67 sampled factories; their median theoretical coverage was ' + nf0.format(s.medianCoverage) + '%.' + (s.n < 5 ? ' With so few factories, treat that median as weak evidence.' : '');
+    $('sampleNote').textContent = note;
+    if (r.atPaperAssumptions === false) $('aNote').textContent = 'Assumptions differ from the paper values.';
+  }
+
+  setAssumptions();
+  ['workers', 'roof', 'unit', 'region', 'rain', 'ef', 'aU', 'aC', 'aL', 'aD'].forEach(function (id) { $(id).addEventListener('input', run); });
+  $('reset').addEventListener('click', function () { setAssumptions(); run(); });
+  run();
+})();
+</script>
+</body>
+</html>

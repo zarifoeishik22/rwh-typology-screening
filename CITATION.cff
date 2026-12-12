@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this module, please cite the paper."
+title: "RWH typology screening module"
+type: software
+authors:
+  - family-names: Oeishik
+    given-names: Md Zarif
+  - family-names: Islam
+    given-names: Md Tahmidul
+  - family-names: Bhattacharya
+    given-names: Prosun
+license: MIT
+preferred-citation:
+  type: article
+  title: "A Typology-Based Scalable Framework for Rooftop Rainwater Harvesting to Improve Industrial Water Sustainability in Bangladesh's Textile Industry"
+  authors:
+    - family-names: Oeishik
+      given-names: Md Zarif
+    - family-names: Islam
+      given-names: Md Tahmidul
+    - family-names: Bhattacharya
+      given-names: Prosun
+  journal: "Water Resources and Industry"
+  year: 2026
+  doi: "10.1016/j.wri.2026.100415"
