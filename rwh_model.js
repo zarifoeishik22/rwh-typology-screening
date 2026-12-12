@@ -147,8 +147,16 @@
     };
   }
 
+  // Total roof area (m2) at which theoretical annual coverage reaches targetPct.
+  // The harvest equation rearranged; it is not a design or tank-sizing rule.
+  function roofForCoverage(targetPct, workers, rainfallMm, options) {
+    const a = Object.assign({}, PAPER_ASSUMPTIONS, options || {});
+    const demandM3 = workers * (a.litresPerPersonPerDay * a.workingDays / 1000);
+    return (targetPct / 100) * demandM3 / (a.usableFraction * (rainfallMm / 1000) * a.runoffCoefficient);
+  }
+
   return {
     SFT_TO_M2, PAPER_ASSUMPTIONS, WORKFORCE_LIMITS, ROOF_LIMITS_M2, REGIONS, SAMPLE, TYPOLOGY_LABELS,
-    workforceBand, roofSizeClass, typologyId, coverageBand, screen
+    workforceBand, roofSizeClass, typologyId, coverageBand, screen, roofForCoverage
   };
 });

@@ -4,7 +4,15 @@ Supplementary module to:
 
 > Oeishik, M.Z., Islam, M.T., Bhattacharya, P. (2026). A Typology-Based Scalable Framework for Rooftop Rainwater Harvesting to Improve Industrial Water Sustainability in Bangladesh's Textile Industry. *Water Resources and Industry*. https://doi.org/10.1016/j.wri.2026.100415
 
-A single static web page. Enter a factory's workforce and total roof area, choose Dhaka or Chattogram (or supply a rainfall figure), and it returns the factory's typology (T1–T9), theoretical annual rainwater coverage of non-potable demand, and avoided groundwater-pumping emissions. Nothing is sent anywhere: the page runs entirely in your browser.
+Live page: https://zarifoeishik22.github.io/rwh-typology-screening/
+
+A single static web page. Enter a factory's workforce and total roof area, choose Dhaka or Chattogram (or supply a rainfall figure), and it:
+
+- places the factory in the paper's 3 × 3 typology matrix, shown with the sample size and median coverage of each type;
+- returns its theoretical annual coverage of non-potable demand, the zone (surplus, balanced, deficit), harvest, demand and avoided groundwater-pumping emissions;
+- gives the total roof area at which coverage would reach 50% and 100% (the harvest equation rearranged).
+
+Three factories from the study can be loaded as examples, and the inputs are kept in the address so a result can be shared as a link. Nothing is sent anywhere: the page, its font and the model all run in your browser.
 
 ## Use
 
@@ -51,6 +59,7 @@ Factory names are not included; the full dataset is at https://doi.org/10.17632/
 | `index.html` | The page |
 | `rwh_model.js` | The model, usable in the browser and in Node |
 | `tests/` | Reference cases and validation script |
+| `assets/fonts/` | Atkinson Hyperlegible Next, self-hosted (SIL Open Font License, `OFL.txt`) |
 
 ## Citation
 
@@ -58,4 +67,4 @@ Please cite the paper above. `CITATION.cff` carries the same reference.
 
 ## Licence
 
-MIT (code). The dataset is licensed separately on Mendeley Data.
+MIT (code). The font is under the SIL Open Font License 1.1. The dataset is licensed separately on Mendeley Data.

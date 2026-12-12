@@ -62,7 +62,14 @@ eq(RWH.coverageBand(100.01), 'Surplus', 'coverage 100.01');
 eq(RWH.coverageBand(50), 'Balanced', 'coverage 50');
 eq(RWH.coverageBand(49.99), 'Deficit', 'coverage 49.99');
 
-// 5. Input validation.
+// 5. roofForCoverage inverts the harvest equation.
+[50, 100].forEach((pct) => {
+  const roof = RWH.roofForCoverage(pct, 649, RWH.REGIONS.dhaka.rainfallMm);
+  const back = RWH.screen({ workers: 649, roofAreaM2: roof, region: 'dhaka' }).coveragePct;
+  if (!near(back, pct, 1e-9)) fail(`roofForCoverage(${pct}) round trip gives ${back}`);
+});
+
+// 6. Input validation.
 if (RWH.screen({ workers: 0, roofAreaM2: 100, region: 'dhaka' }).ok) fail('zero workers accepted');
 if (RWH.screen({ workers: 10, roofAreaM2: -5, region: 'dhaka' }).ok) fail('negative roof accepted');
 if (RWH.screen({ workers: 10, roofAreaM2: 100, region: 'custom' }).ok) fail('custom region without rainfall accepted');
